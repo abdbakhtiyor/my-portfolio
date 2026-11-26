@@ -1,0 +1,50 @@
+[
+  {
+    "name": "SQL · PostgreSQL · MySQL",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Python (скрипты и автоматизация)",
+    "level": "Intermediate"
+  },
+  {
+    "name": "Google Apps Script",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "REST APIs · JSON · Webhooks",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Power BI · Excel · Looker Studio",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Telegram Bot API · Gmail API",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Odoo (Community Edition)",
+    "level": "В процессе активного изучения"
+  },
+  {
+    "name": "BPMN · Картографирование процессов",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Основы бухгалтерского учета",
+    "level": "Базовые теоретические знания"
+  },
+  {
+    "name": "Git · GitHub",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "Интеллектуальный анализ документов (OCR / Gemini)",
+    "level": "Уверенный рабочий уровень"
+  },
+  {
+    "name": "ИИ-продуктивность (Claude / GPT / Gemini)",
+    "level": "Ежедневный рабочий инструмент"
+  }
+]
