@@ -1,212 +1,764 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en" data-ui="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#fafaf7" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Абдурашидов Бахтиёр — ERP и автоматизация бизнеса" />
-<meta property="og:description" content="Специалист по ERP и автоматизации бизнеса. Odoo, SQL, Python. Ташкент, Узбекистан." />
-<meta property="og:url" content="https://abdbakhtiyor.github.io/my-portfolio/" />
-<meta name="twitter:card" content="summary" />
-<link rel="canonical" href="https://abdbakhtiyor.github.io/my-portfolio/" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<title>Абдурашидов Бахтиёр — ERP и автоматизация бизнеса</title>
-<meta name="description" content="Специалист по ERP и автоматизации бизнеса. Автоматизация корпоративных процессов, Odoo, SQL, Python. Ташкент, Узбекистан." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakhtiyor Abdurashidov — AI Automation Specialist · Data Analytics</title>
+<meta name="description" content="AI Automation Specialist in Tashkent: business process automation, data analytics and BI with Python, SQL, Power BI, 1C ERP and LLMs (Gemini, Claude, ChatGPT).">
+<meta name="author" content="Bakhtiyor Abdurashidov">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bakhtiyor Abdurashidov — AI Automation · Data Analytics · BI">
+<meta property="og:description" content="Turning business processes into intelligent AI-powered systems. Tashkent, Uzbekistan.">
+<meta name="theme-color" content="#0c1a2b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://abdbakhtiyor.github.io/my-portfolio/">
+<meta property="og:url" content="https://abdbakhtiyor.github.io/my-portfolio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf7;--paper:#ffffff;--ink:#0c1a2b;--ink-soft:#33425a;--muted:#6b7280;
+  --line:#e3e1da;--accent:#0b3d66;--accent-soft:#e8eff4;--gold:#a37d3a;
+  --ok:#1f6f4a;--ok-soft:#e6f2ec;--warn:#8a5a12;--warn-soft:#f7efe1;--info:#0b3d66;--info-soft:#e8eff4;
+  --serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.container{max-width:1120px;margin:0 auto;padding:0 32px}
+@media(max-width:560px){.container{padding:0 20px}}
+
+/* language visibility */
+html[data-ui="en"] [data-l]:not([data-l="en"]),
+html[data-ui="ru"] [data-l]:not([data-l="ru"]),
+html[data-ui="uz"] [data-l]:not([data-l="uz"]){display:none!important}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.88);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+nav.top .row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+nav.top .brand{font-family:var(--serif);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap}
+nav.top .brand .dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:10px;vertical-align:middle}
+nav.top ul.links{display:flex;list-style:none;gap:26px}
+nav.top ul.links a{color:var(--ink-soft);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+nav.top ul.links a:hover,nav.top ul.links a.active{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:5px 9px;border-radius:999px;cursor:pointer;transition:all .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:hover:not([aria-pressed="true"]){color:var(--ink)}
+.cta{padding:8px 16px;border:1px solid var(--ink);color:var(--ink);border-radius:999px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;white-space:nowrap}
+.cta:hover{background:var(--ink);color:var(--bg)}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--paper);border-radius:8px;width:38px;height:34px;cursor:pointer;font-size:16px;color:var(--ink)}
+@media(max-width:980px){
+  .menu-btn{display:block}
+  nav.top .cta{display:none}
+  nav.top ul.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 32px 16px}
+  nav.top ul.links.open{display:flex}
+  nav.top ul.links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+}
+@media(max-width:420px){nav.top .brand .full{display:none}}
+@media(min-width:421px){nav.top .brand .short{display:none}}
+
+/* HERO */
+.hero{padding:88px 0 72px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meta::before{content:"";width:36px;height:1px;background:var(--ink);display:inline-block}
+.meta > .live{display:inline-flex;align-items:center;gap:8px;color:var(--ok)}
+.meta > .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.roles > span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-soft)}
+.roles > span:first-child{border-color:var(--accent);color:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.4vw,78px);line-height:1.03;letter-spacing:-.02em;margin-bottom:28px;max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:19px;color:var(--ink-soft);max-width:62ch;font-weight:300;line-height:1.65}
+.lede + .lede{margin-top:14px;font-size:16px}
+.actions{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:all .25s;border:1px solid transparent}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{color:var(--ink);border-color:var(--line);background:var(--paper)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn .arrow{transition:transform .25s}
+.btn:hover .arrow{transform:translateX(3px)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:72px}
+.fact{padding:26px 22px 26px 0}
+.fact + .fact{padding-left:22px;border-left:1px solid var(--line)}
+.fact .v{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.fact .l{font-size:11.5px;color:var(--muted);margin-top:9px;letter-spacing:.05em;text-transform:uppercase;font-family:var(--mono);line-height:1.45}
+@media(max-width:780px){.facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(3){border-left:none;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+
+.hero-grid{display:grid;grid-template-columns:1fr 290px;gap:56px;align-items:start}
+.portrait{margin-top:52px;position:relative}
+.portrait img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 18px 50px rgba(12,26,43,.10)}
+.portrait .frame{position:relative;z-index:0}
+.portrait .frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);border-radius:10px;z-index:-1;opacity:.35}
+.portrait figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr 220px;gap:36px}}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr}.portrait{order:-1;margin:0 0 8px;width:132px}.portrait .frame::before{inset:8px -8px -8px 8px}.portrait figcaption{display:none}}
+
+/* SECTIONS */
+section.block{padding:96px 0;border-top:1px solid var(--line)}
+@media(max-width:780px){section.block{padding:72px 0}}
+.section-tag{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.section-tag::before{content:"";width:36px;height:1px;background:var(--ink);display:inline-block}
+h2.section-title{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.02em;line-height:1.08;max-width:22ch;margin-bottom:24px}
+h2.section-title em{font-style:italic;color:var(--accent)}
+.section-intro{font-size:18px;color:var(--ink-soft);max-width:68ch;font-weight:300;line-height:1.7}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:72px;margin-top:44px}
+.about-grid p{margin-bottom:18px;color:var(--ink-soft);font-size:16px;line-height:1.78;font-weight:300}
+.aside{border-left:3px solid var(--accent);padding:6px 0 6px 28px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;align-self:start}
+.aside small{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
+.method .step{padding:26px 24px}
+.method .step + .step{border-left:1px solid var(--line)}
+.method .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.14em;margin-bottom:12px}
+.method h4{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:8px}
+.method p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;font-weight:300}
+@media(max-width:780px){.about-grid{grid-template-columns:1fr;gap:36px}.method{grid-template-columns:1fr 1fr}.method .step:nth-child(3){border-left:none}.method .step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.method{grid-template-columns:1fr}.method .step + .step{border-left:none;border-top:1px solid var(--line)}}
+
+/* EXPERIENCE */
+.timeline{margin-top:44px}
+.exp-row{display:grid;grid-template-columns:190px 1fr;gap:48px;padding:36px 0;border-top:1px solid var(--line)}
+.exp-row:last-child{border-bottom:1px solid var(--line)}
+.exp-row .date{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.03em;line-height:1.6}
+.exp-row .date .now{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);background:var(--ok-soft);padding:3px 8px;border-radius:4px}
+.exp-row h3{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;line-height:1.25}
+.exp-row .org{color:var(--accent);font-weight:500;font-size:15px;margin-bottom:4px}
+.exp-row .dept{font-size:13px;color:var(--muted);margin-bottom:18px;font-style:italic}
+.exp-row ul{list-style:none}
+.exp-row li{font-size:15px;color:var(--ink-soft);line-height:1.7;padding-left:22px;position:relative;margin-bottom:9px;font-weight:300}
+.exp-row li b{font-weight:500;color:var(--ink)}
+.exp-row li::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1px;background:var(--ink)}
+.tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.tags > span{font-family:var(--mono);font-size:11px;padding:4px 10px;background:var(--accent-soft);color:var(--accent);border-radius:4px;letter-spacing:.03em}
+@media(max-width:780px){.exp-row{grid-template-columns:1fr;gap:12px}}
+
+/* STATUS BADGES */
+.status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-dev{color:var(--warn);background:var(--warn-soft)}
+.s-impl{color:var(--ok);background:var(--ok-soft)}
+.s-proto{color:#6b4a8a;background:#f0eaf6}
+.s-work{color:var(--info);background:var(--info-soft)}
+.s-cap,.s-acad{color:var(--muted);background:#f1f0eb}
+
+/* PROJECTS */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.proj-grid{display:grid;gap:22px;margin-top:40px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:36px 40px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.proj::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.proj:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 14px 40px rgba(12,26,43,.06)}
+.proj:hover::before{transform:scaleY(1)}
+@media(max-width:560px){.proj{padding:28px 22px}}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.num{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.18em}
+.proj h3{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px;line-height:1.2}
+.proj .sub{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.03em;margin-bottom:16px}
+.pitch{color:var(--ink-soft);font-size:15.5px;font-weight:300;line-height:1.7;margin-bottom:22px;max-width:70ch}
+.dtable{display:grid;grid-template-columns:170px 1fr;gap:10px 22px;margin-bottom:20px;font-size:14px}
+.dtable dt{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;padding-top:3px}
+.dtable dd{color:var(--ink-soft);font-weight:300;line-height:1.65}
+@media(max-width:780px){.dtable{grid-template-columns:1fr;gap:3px}.dtable dd{margin-bottom:10px}}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack > span{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:3px;color:var(--ink-soft)}
+.more{margin-top:4px}
+.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--accent);padding:6px 0;margin-bottom:10px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";font-family:var(--mono);width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;transition:transform .25s}
+.more[open] summary::before{content:"–"}
+.proj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.proj-links a{font-size:13px;font-weight:500;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;transition:all .2s}
+.proj-links a:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.featured{border-color:#cdd6df}
+.featured .flag{position:absolute;top:0;right:40px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:0 0 6px 6px}
+@media(max-width:560px){.featured .flag{right:22px}}
+.featured .proj-head{margin-top:14px}
+
+/* status pipeline */
+.pipeline{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:6px 0 24px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pipeline li{padding:14px 14px 16px;font-size:12.5px;line-height:1.45;color:var(--ink-soft);background:#fcfcfa}
+.pipeline li + li{border-left:1px solid var(--line)}
+.pipeline b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+.pipeline .done b{color:var(--ok)}
+.pipeline .prog b{color:var(--warn)}
+.pipeline .plan b{color:var(--muted)}
+.pipeline .done{background:#f6faf7}
+@media(max-width:900px){.pipeline{grid-template-columns:repeat(3,1fr)}.pipeline li:nth-child(4){border-left:none}.pipeline li:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:480px){.pipeline{grid-template-columns:1fr}.pipeline li + li{border-left:none;border-top:1px solid var(--line)}}
+
+/* two column (now vs concept) */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.split > div{border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+.split h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.split .now h4{color:var(--ok)}
+.split .concept{border-style:dashed}
+.split .concept h4{color:var(--warn)}
+.split ul{list-style:none}
+.split li{font-size:14px;color:var(--ink-soft);font-weight:300;line-height:1.6;padding-left:18px;position:relative;margin-bottom:8px}
+.split li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:1px;background:var(--ink)}
+.split .note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+@media(max-width:780px){.split{grid-template-columns:1fr}}
+
+/* mini cards */
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.mini{border:1px solid var(--line);border-radius:6px;padding:22px 24px;background:#fcfcfa}
+.mini .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap}
+.mini h4{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3}
+.mini p{font-size:13.5px;color:var(--ink-soft);font-weight:300;line-height:1.6;margin-bottom:6px}
+.mini p b{font-weight:500;color:var(--ink)}
+@media(max-width:780px){.minis{grid-template-columns:1fr}}
+
+/* BI flow */
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px;counter-reset:f}
+.flow li{border:1px solid var(--line);border-radius:6px;padding:18px 16px;position:relative;background:#fcfcfa}
+.flow li::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;z-index:1}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:6px}
+.flow li > span{font-size:12.5px;color:var(--ink-soft);line-height:1.5;font-weight:300}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow li::after{display:none}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+
+/* SKILLS */
+.skill-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px 26px}
+.cat h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px}
+.cat .ck{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.14em;margin-bottom:16px;display:block}
+.cat ul{list-style:none}
+.cat li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.cat .sn{color:var(--ink);font-weight:500}
+.cat .sl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.cat .sl::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.lv-p .sl{color:var(--ok)}.lv-p .sl::before{background:currentColor}
+.lv-w .sl{color:var(--accent)}.lv-w .sl::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.lv-l .sl{color:var(--warn)}
+.skill-legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px}
+.skill-legend > span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.skill-legend > span::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.skill-legend .lp{color:var(--ok)}.skill-legend .lp::before{background:currentColor}
+.skill-legend .lw{color:var(--accent)}.skill-legend .lw::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.skill-legend .ll{color:var(--warn)}
+.langs{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.langs div{flex:1 1 200px;padding:20px 24px}
+.langs div + div{border-left:1px solid var(--line)}
+.langs b{font-family:var(--serif);font-size:18px;font-weight:600;display:block}
+.langs div > span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:980px){.skill-cats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.skill-cats{grid-template-columns:1fr}.langs div + div{border-left:none;border-top:1px solid var(--line)}}
+
+/* RECOGNITION */
+.recog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:30px 28px}
+.badge{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;color:var(--gold);margin-bottom:20px}
+.card h4{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.card p{font-size:13.5px;color:var(--ink-soft);line-height:1.65;font-weight:300}
+.card .src{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:780px){.recog{grid-template-columns:1fr}}
+
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+.edu-block h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;line-height:1.3}
+.edu-block .org{color:var(--accent);font-weight:500;font-size:14px;margin-bottom:14px}
+.edu-block ul{list-style:none;margin-top:10px}
+.edu-block li{font-size:14px;color:var(--ink-soft);padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-weight:300}
+.edu-block .y{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;padding-top:2px}
+@media(max-width:780px){.edu{grid-template-columns:1fr}}
+
+/* DOCUMENTS */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:44px}
+.doc-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px;transition:all .25s;display:flex;flex-direction:column}
+.doc-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.05)}
+.doc-category{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+.doc-card h3{font-family:var(--serif);font-size:21px;margin-bottom:10px;line-height:1.25;font-weight:600}
+.doc-card p{color:var(--ink-soft);font-size:14px;line-height:1.65;margin-bottom:20px;font-weight:300;flex:1}
+.doc-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--line);transition:all .2s}
+.doc-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* CONTACT */
+.contact{background:var(--ink);color:#e8eef5;padding:96px 0}
+.contact .section-tag{color:#94a3b8}
+.contact .section-tag::before{background:#e8eef5}
+.contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,58px);letter-spacing:-.02em;line-height:1.06;margin-bottom:28px;max-width:18ch}
+.contact h2 em{font-style:italic;color:#f5d28d}
+.contact .lede{color:#a8b5c7}
+.contact .roles-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.contact .roles-list > span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:6px 11px;border:1px solid #2a3d5c;border-radius:999px;color:#cbd5e1}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start}
+.channels{display:flex;flex-direction:column}
+.channel{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #1f3050;text-decoration:none;color:#e8eef5;transition:all .25s}
+.channel:first-child{border-top:1px solid #1f3050}
+.channel .label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#94a3b8;text-transform:uppercase}
+.channel .v{font-family:var(--serif);font-size:19px;font-weight:500;word-break:break-all}
+.channel:hover{padding-left:8px;color:#f5d28d}
+@media(max-width:780px){.contact .grid{grid-template-columns:1fr;gap:36px}.contact{padding:72px 0}}
+footer{padding:28px 0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;background:var(--bg)}
+
+/* reveal */
+.fade{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media print{nav.top,.lang,.menu-btn{display:none}.fade{opacity:1;transform:none}.contact{background:#fff;color:#000}}
+</style>
 </head>
 <body>
 
-<nav class="top">
+<nav class="top" aria-label="Main">
   <div class="container row">
-    <div class="brand"><span class="dot"></span>Абдурашидов Бахтиёр</div>
-    <ul>
-      <li><a href="#about">О себе</a></li>
-      <li><a href="#experience">Опыт работы</a></li>
-      <li><a href="#projects">Проекты</a></li>
-      <li><a href="#skills">Навыки</a></li>
-      <li><a href="#recognition">Признание</a></li>
-      <li><a href="#documents">Документы</a></li>
+    <a class="brand" href="#top"><span class="dot"></span><span class="full" data-l="en">Bakhtiyor Abdurashidov</span><span class="full" data-l="ru">Абдурашидов Бахтиёр</span><span class="full" data-l="uz">Abdurashidov Baxtiyor</span><span class="short">B. Abdurashidov</span></a>
+    <ul class="links" id="navlinks">
+      <li><a href="#about"><span data-l="en">About</span><span data-l="ru">Обо мне</span><span data-l="uz">Men haqimda</span></a></li><li><a href="#experience"><span data-l="en">Experience</span><span data-l="ru">Опыт</span><span data-l="uz">Tajriba</span></a></li><li><a href="#projects"><span data-l="en">Projects</span><span data-l="ru">Проекты</span><span data-l="uz">Loyihalar</span></a></li><li><a href="#skills"><span data-l="en">Skills</span><span data-l="ru">Навыки</span><span data-l="uz">Koʻnikmalar</span></a></li><li><a href="#education"><span data-l="en">Education</span><span data-l="ru">Образование</span><span data-l="uz">Taʼlim</span></a></li><li><a href="#documents"><span data-l="en">Documents</span><span data-l="ru">Документы</span><span data-l="uz">Hujjatlar</span></a></li>
     </ul>
-    <a class="cta" href="#contact">Связаться →</a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="ru" aria-pressed="false">RU</button>
+        <button type="button" data-set="uz" aria-pressed="false">UZ</button>
+      </div>
+      <a class="cta" href="#contact"><span data-l="en">Contact →</span><span data-l="ru">Связаться →</span><span data-l="uz">Bogʻlanish →</span></a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    </div>
   </div>
 </nav>
+<main>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="container">
-    <div class="meta">Ташкент, Узбекистан · Доступен с 2026</div>
-    <h1>Внедряю <em>автоматизацию процессов</em> — надежно и эффективно.</h1>
-    <p class="lede">
-      Я студент выпускного курса направления «Информационные системы» Ташкентского государственного экономического
-      университета (GPA 4.77 / 5.0). С ноября 2025 года работаю специалистом по техническому документообороту и IT-автоматизации
-      в департаменте систем связи Enter Engineering — одного из крупнейших EPC-подрядчиков в Центральной Азии.
-      Я проектирую небольшие внутренние системы, которые заменяют бумажный хаос и разрозненные Excel-таблицы структурированными
-      цифровыми процессами. Именно к этому логически ведет полноценное развитие в области ERP-систем.
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#projects">
-        Смотреть проекты <span class="arrow">→</span>
-      </a>
-
-      <a class="btn btn-ghost"
-         href="https://drive.google.com/drive/folders/1FgnFfLosIVBB8PCP69TbaFv40unp1hgW?usp=sharing"
-         target="_blank">
-         Академические документы
-      </a>
-
-      <a class="btn btn-ghost"
-         href="https://drive.google.com/file/d/1gEgMqq0TxJmPQz7QW2Jn-fcZ3Fi7zbFZ/view?usp=sharing"
-         target="_blank">
-         Сертификат IELTS
-      </a>
-
-      <a class="btn btn-ghost" href="#documents">
-         Подтверждения
-      </a>
+   <div class="hero-grid">
+    <div class="hero-text">
+    <div class="meta"><span data-l="en">Tashkent, Uzbekistan</span><span data-l="ru">Ташкент, Узбекистан</span><span data-l="uz">Toshkent, Oʻzbekiston</span><span class="live"><span data-l="en">Open to relevant opportunities</span><span data-l="ru">Открыт к релевантным предложениям</span><span data-l="uz">Mos takliflarga ochiqman</span></span></div>
+    <div class="roles">
+      <span><span data-l="en">AI Automation Specialist</span><span data-l="ru">Специалист по автоматизации с ИИ</span><span data-l="uz">AI avtomatlashtirish mutaxassisi</span></span>
+      <span><span data-l="en">Data Analytics</span><span data-l="ru">Аналитика данных</span><span data-l="uz">Maʼlumotlar tahlili</span></span>
+      <span>Business Intelligence</span>
+      <span><span data-l="en">Business Process Automation</span><span data-l="ru">Автоматизация бизнес-процессов</span><span data-l="uz">Biznes jarayonlarini avtomatlashtirish</span></span>
     </div>
-
+    <h1><span data-l="en">Turning business processes into <em>intelligent AI-powered systems</em>.</span><span data-l="ru">Превращаю бизнес-процессы в&nbsp;<em>интеллектуальные системы на базе ИИ</em>.</span><span data-l="uz">Biznes jarayonlarini <em>sunʼiy intellektga asoslangan aqlli tizimlarga</em> aylantiraman.</span></h1>
+    <p class="lede" data-l="en">I combine Artificial Intelligence, Data Analytics, and Business Automation to build practical solutions that make business operations smarter and more efficient.</p><p class="lede" data-l="ru">Я объединяю искусственный интеллект, аналитику данных и автоматизацию бизнеса, чтобы создавать практичные решения, которые делают бизнес-операции умнее и эффективнее.</p><p class="lede" data-l="uz">Sunʼiy intellekt, maʼlumotlar tahlili va biznesni avtomatlashtirishni birlashtirib, biznes jarayonlarini aqlliroq va samaraliroq qiladigan amaliy yechimlar yarataman.</p>
+    <p class="lede" data-l="en">Reporting Specialist in the procurement department of Discover Invest Global. Previously built internal automation tools at Enter Engineering. Graduate of TSUE, Information Systems and Technologies.</p><p class="lede" data-l="ru">Специалист по отчётности в отделе снабжения Discover Invest Global. Ранее создавал внутренние инструменты автоматизации в Enter Engineering. Выпускник ТГЭУ, направление «Информационные системы и технологии».</p><p class="lede" data-l="uz">Discover Invest Global taʼminot boʻlimida hisobotlar boʻyicha mutaxassis. Avval Enter Engineering kompaniyasida ichki avtomatlashtirish vositalarini yaratganman. TDIU bitiruvchisi, «Axborot tizimlari va texnologiyalari» yoʻnalishi.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects"><span data-l="en">Explore projects</span><span data-l="ru">Смотреть проекты</span><span data-l="uz">Loyihalarni koʻrish</span> <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="Abdurashidov_Bakhtiyor_CV.pdf" download><span data-l="en">Download CV</span><span data-l="ru">Скачать резюме</span><span data-l="uz">Rezyumeni yuklab olish</span> <span class="arrow">↓</span></a>
+      <a class="btn btn-ghost" href="#contact"><span data-l="en">Contact me</span><span data-l="ru">Связаться</span><span data-l="uz">Bogʻlanish</span></a>
+      <a class="btn btn-ghost" href="https://github.com/abdbakhtiyor" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </div>
+    </div>
+    <figure class="portrait"><div class="frame"><img src="data:image/jpeg;base64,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" alt="Bakhtiyor Abdurashidov" width="480" height="639"></div><figcaption><span data-l="en">Tashkent · 2026</span><span data-l="ru">Ташкент · 2026</span><span data-l="uz">Toshkent · 2026</span></figcaption></figure>
+   </div>
     <div class="facts">
-      <div class="fact"><div class="v">4.77 / 5.0</div><div class="l">GPA в ТГЭУ</div></div>
-      <div class="fact"><div class="v">7+</div><div class="l">Инструментов внедрено</div></div>
-      <div class="fact"><div class="v">3</div><div class="l">Языка (UZ · RU · EN)</div></div>
-      <div class="fact"><div class="v">2026</div><div class="l">Почетная грамота</div></div>
+      <div class="fact"><div class="v">4.8 / 5.0</div><div class="l"><span data-l="en">GPA · TSUE</span><span data-l="ru">GPA · ТГЭУ</span><span data-l="uz">GPA · TDIU</span></div></div>
+      <div class="fact"><div class="v">122K+</div><div class="l"><span data-l="en">Payment records in my current ML dataset</span><span data-l="ru">Платёжных записей в текущем ML-датасете</span><span data-l="uz">Joriy ML-datasetdagi toʻlov yozuvlari</span></div></div>
+      <div class="fact"><div class="v">3</div><div class="l"><span data-l="en">Working languages · UZ · RU · EN</span><span data-l="ru">Рабочих языка · UZ · RU · EN</span><span data-l="uz">Ish tili · UZ · RU · EN</span></div></div>
+      <div class="fact"><div class="v">2026</div><div class="l"><span data-l="en">Certificate of Honour · Enter Engineering</span><span data-l="ru">Почётная грамота · Enter Engineering</span><span data-l="uz">Faxriy yorliq · Enter Engineering</span></div></div>
     </div>
   </div>
 </header>
 
 <section class="block" id="about">
   <div class="container">
-    <div class="section-tag">01 · О себе</div>
-    <h2 class="section-title">Специалист для тех ИТ-направлений, которые <em>реально двигают бизнес вперед</em>.</h2>
+    <div class="section-tag">01 · <span data-l="en">About</span><span data-l="ru">Обо мне</span><span data-l="uz">Men haqimda</span></div>
+    <h2 class="section-title"><span data-l="en">Business understanding first. <em>Then automation, data and AI.</em></span><span data-l="ru">Сначала понимание бизнеса. <em>Затем автоматизация, данные и ИИ.</em></span><span data-l="uz">Avval biznesni tushunish. <em>Keyin avtomatlashtirish, maʼlumotlar va AI.</em></span></h2>
     <div class="about-grid">
       <div>
-        <p>
-          Мой бэкграунд изначально гибридный. Я учусь в ТГЭУ — это в первую очередь экономический вуз,
-          и лишь во вторую технический. Это значит, что я освоил основы бухгалтерского учета, анализ бизнес-процессов
-          и финансовую отчетность параллельно с изучением SQL, Python и проектированием баз данных.
-        </p>
-        <p>
-          Затем я пришел в Enter Engineering, где вся специфика носит масштабный индустриальный характер: нефтегазовый сектор,
-          энергетическая инфраструктура, гражданское строительство. В департаменте систем связи мне никто не давал
-          готового ПО — мне давали проблемы. Учет электроэнергии велся в разрозненных таблицах. Инвойсы вбивались вручную.
-          Документы согласовывались лично. Инженерные расчеты отличались у разных сотрудников. Я создал точечные системы,
-          которые решили каждую из этих болей.
-        </p>
-        <p>
-          Этот опыт привел меня к простой истине: возьмите бумажный или Excel-процесс, чисто смоделируйте его,
-          замените структурированным цифровым решением и предоставьте прозрачную отчетность руководству. Именно по этой
-          схеме строятся масштабные ERP-платформы вроде Odoo — и это то направление, в котором я планирую расти дальше.
-        </p>
+        <p data-l="en">My background is hybrid. I studied Information Systems at an economics university, so accounting basics, business process analysis and financial reporting came alongside SQL, Python and database design.</p><p data-l="ru">Мой бэкграунд гибридный. Я изучал информационные системы в экономическом университете, поэтому основы бухучёта, анализ бизнес-процессов и финансовая отчётность шли параллельно с SQL, Python и проектированием баз данных.</p><p data-l="uz">Mening tayyorgarligim gibrid. Axborot tizimlarini iqtisodiyot universitetida oʻqiganman, shuning uchun buxgalteriya asoslari, biznes jarayonlarini tahlil qilish va moliyaviy hisobotlar SQL, Python va maʼlumotlar bazasini loyihalash bilan parallel oʻrganilgan.</p>
+        <p data-l="en">At Enter Engineering I worked in the communication systems department of a large EPC contractor. Nobody handed me ready-made software — I was handed problems: electricity accounting scattered across spreadsheets, supplier invoices typed in by hand, documents signed in person, engineering calculations that differed from one engineer to another. I built a targeted tool for each — including an invoice-extraction pipeline on the Gemini API, with a human check before any data reaches finance.</p><p data-l="ru">В Enter Engineering я работал в департаменте систем связи крупного EPC-подрядчика. Готового ПО мне никто не давал — мне давали проблемы: учёт электроэнергии в разрозненных таблицах, инвойсы, которые вбивались вручную, документы, которые подписывались лично, инженерные расчёты, отличавшиеся у разных сотрудников. Для каждой задачи я создал точечный инструмент — в том числе конвейер извлечения данных из счетов на Gemini API с проверкой человеком до того, как данные попадают в финансовый отдел.</p><p data-l="uz">Enter Engineering kompaniyasida yirik EPC-pudratchining aloqa tizimlari boʻlimida ishlaganman. Menga hech kim tayyor dasturiy taʼminot bermagan — menga muammolar berilgan: elektr energiyasi hisobi tarqoq jadvallarda, hisob-fakturalar qoʻlda kiritilardi, hujjatlar shaxsan imzolanardi, muhandislik hisob-kitoblari xodimdan xodimga farq qilardi. Har biri uchun aniq vosita yaratdim — jumladan, Gemini API asosidagi hisob-fakturalardan maʼlumot ajratish konveyeri, maʼlumotlar moliya boʻlimiga yetib borishidan oldin inson tekshiruvi bilan.</p>
+        <p data-l="en">I joined Discover Invest Global in June 2026 in the Planning and Budgeting Department, and since September 2026 I have been working as a Reporting Specialist in the procurement department: procurement and supplier reports, supplier debt monitoring, and large data exports from 1C ERP and 1C Accounting processed in Excel. It is the daily reality of corporate data — and the clearest place to see where automation pays off.</p><p data-l="ru">В июне 2026 года я пришёл в Discover Invest Global в департамент планирования и бюджетирования, а с сентября работаю специалистом по отчётности в отделе снабжения: отчёты по закупкам и поставщикам, мониторинг задолженности перед поставщиками, обработка больших выгрузок из 1C ERP и 1С:Бухгалтерии в Excel. Это ежедневная реальность корпоративных данных — и лучшее место, чтобы увидеть, где автоматизация действительно окупается.</p><p data-l="uz">2026-yil iyun oyida Discover Invest Globalga rejalashtirish va byudjetlashtirish departamentiga ishga kirdim, sentyabrdan esa taʼminot boʻlimida hisobotlar boʻyicha mutaxassis sifatida ishlayman: xaridlar va yetkazib beruvchilar boʻyicha hisobotlar, yetkazib beruvchilar oldidagi qarzdorlik monitoringi, 1C ERP va 1C Buxgalteriyadan olingan katta hajmdagi maʼlumotlarni Excelda qayta ishlash. Bu korporativ maʼlumotlarning kundalik haqiqati — va avtomatlashtirish qayerda oʻzini oqlashini koʻrish uchun eng yaxshi joy.</p>
+        <p data-l="en">I use AI to solve business problems, not to generate text: extracting structured data from documents, speeding up reporting, and turning manual routines into repeatable workflows.</p><p data-l="ru">Я применяю ИИ для решения бизнес-задач, а не для генерации текста: извлечение структурированных данных из документов, ускорение отчётности, превращение ручной рутины в повторяемые процессы.</p><p data-l="uz">Men AIʼdan matn yaratish uchun emas, biznes muammolarini hal qilish uchun foydalanaman: hujjatlardan tuzilgan maʼlumotlarni ajratib olish, hisobotlarni tezlashtirish va qoʻlda bajariladigan ishlarni takrorlanadigan jarayonlarga aylantirish.</p>
       </div>
       <div class="aside">
-        «За добросовестный труд, высокий профессионализм и значительный личный вклад в развитие отрасли».
-        <small>Почетная грамота · Enter Engineering · 07 мая 2026</small>
+        <span data-l="en">“For conscientious work, high professionalism and a significant personal contribution to the development of the industry.”</span><span data-l="ru">«За добросовестный труд, высокий профессионализм и значительный личный вклад в развитие отрасли».</span><span data-l="uz">«Vijdonan mehnati, yuksak professionalligi va sohani rivojlantirishga qoʻshgan salmoqli shaxsiy hissasi uchun».</span>
+        <small><span data-l="en">Certificate of Honour · Enter Engineering · 7 May 2026</span><span data-l="ru">Почётная грамота · Enter Engineering · 07 мая 2026</span><span data-l="uz">Faxriy yorliq · Enter Engineering · 2026-yil 7-may</span></small>
       </div>
+    </div>
+    <div class="method">
+      <div class="step"><div class="n">01</div><h4><span data-l="en">Understand</span><span data-l="ru">Понять</span><span data-l="uz">Tushunish</span></h4><p data-l="en">Map the real process with the people who run it — where time and accuracy are lost.</p><p data-l="ru">Разобрать реальный процесс с теми, кто его ведёт: где теряются время и точность.</p><p data-l="uz">Jarayonni uni bajaradigan odamlar bilan birga tahlil qilish — vaqt va aniqlik qayerda yoʻqoladi.</p></div>
+      <div class="step"><div class="n">02</div><h4><span data-l="en">Structure</span><span data-l="ru">Структурировать</span><span data-l="uz">Tuzilmalash</span></h4><p data-l="en">Model the data cleanly: one record per entity, consistent keys, clear sources.</p><p data-l="ru">Чисто смоделировать данные: одна запись на объект, единые ключи, понятные источники.</p><p data-l="uz">Maʼlumotlarni toza modellashtirish: har bir obyektga bitta yozuv, yagona kalitlar, aniq manbalar.</p></div>
+      <div class="step"><div class="n">03</div><h4><span data-l="en">Automate</span><span data-l="ru">Автоматизировать</span><span data-l="uz">Avtomatlashtirish</span></h4><p data-l="en">Automate the repetitive part with scripts, APIs and AI — and keep a human where judgement matters.</p><p data-l="ru">Автоматизировать рутину скриптами, API и ИИ — и оставить человека там, где нужно решение.</p><p data-l="uz">Takrorlanadigan qismni skriptlar, API va AI bilan avtomatlashtirish — qaror kerak boʻlgan joyda insonni qoldirish.</p></div>
+      <div class="step"><div class="n">04</div><h4><span data-l="en">Report</span><span data-l="ru">Показать</span><span data-l="uz">Hisobot berish</span></h4><p data-l="en">Give management transparent reporting they can act on — dashboards, alerts, clean Excel.</p><p data-l="ru">Дать руководству прозрачную отчётность для решений — дашборды, оповещения, чистый Excel.</p><p data-l="uz">Rahbariyatga qaror qabul qilish uchun shaffof hisobot berish — dashboardlar, ogohlantirishlar, toza Excel.</p></div>
     </div>
   </div>
 </section>
 
 <section class="block" id="experience">
   <div class="container">
-    <div class="section-tag">02 · Опыт работы</div>
-    <h2 class="section-title">Реальные производственные задачи, <em>а не учебные макеты</em>.</h2>
-    <div class="exp-list" id="experience-list" aria-live="polite"></div>
+    <div class="section-tag">02 · <span data-l="en">Experience</span><span data-l="ru">Опыт работы</span><span data-l="uz">Ish tajribasi</span></div>
+    <h2 class="section-title"><span data-l="en">Real corporate data, <em>not classroom exercises</em>.</span><span data-l="ru">Реальные корпоративные данные, <em>а не учебные макеты</em>.</span><span data-l="uz">Haqiqiy korporativ maʼlumotlar, <em>oʻquv mashqlari emas</em>.</span></h2>
+    <div class="timeline">
+
+      <div class="exp-row">
+        <div class="date"><span data-l="en">Sep 2026 — Present</span><span data-l="ru">Сен 2026 — наст. время</span><span data-l="uz">2026-yil sentyabr — hozir</span><br><span class="now"><span data-l="en">Current</span><span data-l="ru">Текущее место</span><span data-l="uz">Hozirgi ish</span></span></div>
+        <div>
+          <h3><span data-l="en">Reporting Specialist</span><span data-l="ru">Специалист по отчётности</span><span data-l="uz">Hisobotlar boʻyicha mutaxassis</span></h3>
+          <div class="org">Discover Invest Global</div>
+          <div class="dept"><span data-l="en">Procurement department · Procurement &amp; Tender functional group · Tashkent</span><span data-l="ru">Отдел снабжения · Функциональная группа «Закупки и тендеры» · Ташкент</span><span data-l="uz">Taʼminot boʻlimi · «Xaridlar va tenderlar» funksional guruhi · Toshkent</span></div>
+          <ul>
+            <li data-l="en">Prepare procurement and supplier reports for the procurement department.</li><li data-l="ru">Готовлю отчёты по закупкам и поставщикам для отдела снабжения.</li><li data-l="uz">Taʼminot boʻlimi uchun xaridlar va yetkazib beruvchilar boʻyicha hisobotlar tayyorlayman.</li>
+            <li data-l="en">Monitor supplier debts, advances and related financial information.</li><li data-l="ru">Отслеживаю задолженность перед поставщиками, авансы и связанную финансовую информацию.</li><li data-l="uz">Yetkazib beruvchilar oldidagi qarzdorlik, avanslar va tegishli moliyaviy maʼlumotlarni kuzatib boraman.</li>
+            <li data-l="en">Work daily with 1C ERP, 1C Accounting and other corporate business systems.</li><li data-l="ru">Ежедневно работаю с 1C ERP, 1С:Бухгалтерией и другими корпоративными системами.</li><li data-l="uz">Har kuni 1C ERP, 1C Buxgalteriya va boshqa korporativ tizimlar bilan ishlayman.</li>
+            <li data-l="en">Process and analyse large data exports; build Excel reports and look for ways to optimise reporting processes.</li><li data-l="ru">Обрабатываю и анализирую большие выгрузки данных; строю отчёты в Excel и ищу способы оптимизировать процессы отчётности.</li><li data-l="uz">Katta hajmdagi maʼlumotlarni qayta ishlayman va tahlil qilaman; Excelda hisobotlar tuzaman va hisobot jarayonlarini optimallashtirish yoʻllarini izlayman.</li>
+          </ul>
+          <div class="tags"><span>1C ERP</span><span>1C Accounting</span><span>Excel</span><span>Power Query</span><span>Supplier reporting</span><span>Data processing</span></div>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="date"><span data-l="en">Jun 2026 — Sep 2026</span><span data-l="ru">Июн 2026 — Сен 2026</span><span data-l="uz">2026-yil iyun — sentyabr</span><br><span style="font-size:11px">09.06.2026 – 15.09.2026</span></div>
+        <div>
+          <h3><span data-l="en">Budgeting Specialist</span><span data-l="ru">Специалист по бюджетированию</span><span data-l="uz">Byudjetlashtirish boʻyicha mutaxassis</span></h3>
+          <div class="org">Discover Invest Global</div>
+          <div class="dept"><span data-l="en">R — Planning and Budgeting Department · Tashkent</span><span data-l="ru">R — Департамент по планированию и бюджетированию · Ташкент</span><span data-l="uz">R — Rejalashtirish va byudjetlashtirish departamenti · Toshkent</span></div>
+          <ul>
+            <li data-l="en"><b>Budgeting</b> — built and calculated construction-site budgets from design, technical and cost-estimate documentation.</li><li data-l="ru"><b>Бюджетирование</b> — формирование и расчёт бюджетов строительных объектов на основе проектной, технической и сметной документации.</li><li data-l="uz"><b>Byudjetlashtirish</b> — loyiha, texnik va smeta hujjatlari asosida qurilish obyektlari byudjetlarini shakllantirish va hisoblash.</li>
+            <li data-l="en"><b>Cost &amp; price analysis</b> — analysed historical costs and the payment database to price works, materials, equipment and services; matched and compared prices by item name.</li><li data-l="ru"><b>Анализ затрат и цен</b> — анализ исторических затрат и базы платежей для оценки стоимости работ, материалов, оборудования и услуг; подбор и сопоставление цен по наименованиям.</li><li data-l="uz"><b>Xarajat va narx tahlili</b> — ishlar, materiallar, uskunalar va xizmatlar narxini aniqlash uchun tarixiy xarajatlar va toʻlovlar bazasini tahlil qilish; nomlar boʻyicha narxlarni tanlash va solishtirish.</li>
+            <li data-l="en"><b>WBS classification</b> — structured and classified construction costs by Work Breakdown Structure.</li><li data-l="ru"><b>WBS-классификация</b> — структурирование и классификация строительных затрат по WBS (Work Breakdown Structure).</li><li data-l="uz"><b>WBS tasnifi</b> — qurilish xarajatlarini WBS (Work Breakdown Structure) boʻyicha tuzilmalash va tasniflash.</li>
+            <li data-l="en"><b>Data &amp; Excel automation</b> — processed and consolidated large financial and technical datasets; developed Excel tools that automate calculations, data processing and budget documentation.</li><li data-l="ru"><b>Данные и Excel-автоматизация</b> — обработка и консолидация больших массивов финансовых и технических данных; разработка Excel-инструментов для автоматизации расчётов, обработки данных и подготовки бюджетной документации.</li><li data-l="uz"><b>Maʼlumotlar va Excel-avtomatlashtirish</b> — katta hajmdagi moliyaviy va texnik maʼlumotlarni qayta ishlash va birlashtirish; hisob-kitoblar, maʼlumotlarni qayta ishlash va byudjet hujjatlarini avtomatlashtiruvchi Excel vositalarini ishlab chiqish.</li>
+            <li data-l="en"><b>Reporting</b> — prepared analytical tables and summary reports for Budgeting Department management.</li><li data-l="ru"><b>Отчётность</b> — подготовка аналитических таблиц и сводных отчётов для руководства отдела бюджетирования.</li><li data-l="uz"><b>Hisobotlar</b> — byudjetlashtirish boʻlimi rahbariyati uchun tahliliy jadvallar va yigʻma hisobotlar tayyorlash.</li>
+          </ul>
+          <div class="tags"><span>Construction budgeting</span><span>Cost estimation</span><span>Price analysis</span><span>WBS</span><span>Excel</span><span>Data consolidation</span></div>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="date"><span data-l="en">Nov 2025 — Jun 2026</span><span data-l="ru">Ноя 2025 — Июн 2026</span><span data-l="uz">2025-yil noyabr — 2026-yil iyun</span><br><span style="font-size:11px">12.11.2025 – 05.06.2026</span></div>
+        <div>
+          <h3><span data-l="en">Technical Documentation &amp; IT Automation Specialist</span><span data-l="ru">Специалист по техническому документообороту и IT-автоматизации</span><span data-l="uz">Texnik hujjatlar aylanishi va IT-avtomatlashtirish mutaxassisi</span></h3>
+          <div class="org">Enter Engineering Pte. Ltd.</div>
+          <div class="dept"><span data-l="en">Chief Power Engineer's Service &amp; Communication Systems Department · Construction Directorate · Tashkent</span><span data-l="ru">Служба главного энергетика и Управление систем связи · Дирекция по строительству · Ташкент</span><span data-l="uz">Bosh energetik xizmati va Aloqa tizimlari boshqarmasi · Qurilish direksiyasi · Toshkent</span></div>
+          <ul>
+            <li data-l="en">Handled technical document flow, internal automation and analytical reporting for department management.</li><li data-l="ru">Отвечал за технический документооборот, внутреннюю автоматизацию и аналитическую отчётность для руководства департамента.</li><li data-l="uz">Texnik hujjatlar aylanishi, ichki avtomatlashtirish va boʻlim rahbariyati uchun tahliliy hisobotlarga masʼul boʻlganman.</li>
+            <li data-l="en">Designed and launched an internal electricity accounting system tracking consumption, payment status and limits per construction site.</li><li data-l="ru">Спроектировал и запустил внутреннюю систему учёта электроэнергии: потребление, статусы оплат и лимиты по строительным объектам.</li><li data-l="uz">Qurilish obyektlari boʻyicha isteʼmol, toʻlov holati va limitlarni kuzatuvchi ichki elektr energiyasi hisobi tizimini loyihalab ishga tushirganman.</li>
+            <li data-l="en">Built a Gemini API pipeline that extracts data from PDF supplier invoices into Google Sheets for review by the finance team.</li><li data-l="ru">Создал конвейер на Gemini API, который извлекает данные из PDF-счетов поставщиков в Google Sheets для проверки финансовым отделом.</li><li data-l="uz">PDF hisob-fakturalardan maʼlumotlarni moliya boʻlimi tekshiruvi uchun Google Sheetsga ajratib oluvchi Gemini API konveyerini yaratganman.</li>
+            <li data-l="en">Built a web prototype for electronic document signing with regional power grid companies.</li><li data-l="ru">Разработал веб-прототип электронного подписания документов с региональными электросетевыми предприятиями.</li><li data-l="uz">Hududiy elektr tarmoqlari korxonalari bilan hujjatlarni elektron imzolash uchun veb-prototip ishlab chiqqanman.</li>
+            <li data-l="en">Launched a Telegram bot delivering KPI updates and alerts to management.</li><li data-l="ru">Запустил Telegram-бота с KPI-сводками и оповещениями для руководства.</li><li data-l="uz">Rahbariyatga KPI maʼlumotlari va ogohlantirishlarni yetkazuvchi Telegram-botni ishga tushirganman.</li>
+            <li data-l="en">Created reusable scripts: document generation, PDF export, dynamic QR codes, scheduled emails.</li><li data-l="ru">Создал набор многоразовых скриптов: генерация документов, экспорт в PDF, динамические QR-коды, регламентные рассылки.</li><li data-l="uz">Qayta ishlatiladigan skriptlar toʻplamini yaratganman: hujjat generatsiyasi, PDF eksport, dinamik QR-kodlar, rejalashtirilgan email xabarlar.</li>
+            <li data-l="en">Awarded a Certificate of Honour (May 2026).</li><li data-l="ru">Награждён Почётной грамотой (май 2026).</li><li data-l="uz">Faxriy yorliq bilan taqdirlanganman (2026-yil may).</li>
+          </ul>
+          <div class="tags"><span>Google Apps Script</span><span>Gemini API</span><span>Prompt Engineering</span><span>Telegram Bot API</span><span>REST APIs</span><span>Python</span><span>SQL</span><span>Power BI</span></div>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="date">2023 — 2025</div>
+        <div>
+          <h3><span data-l="en">External technical training</span><span data-l="ru">Внешнее техническое обучение</span><span data-l="uz">Tashqi texnik taʼlim</span></h3>
+          <div class="org">MAAB Academy · School 21 · Skillbox · Everest</div>
+          <div class="dept"><span data-l="en">Alongside university studies</span><span data-l="ru">Параллельно с учёбой в университете</span><span data-l="uz">Universitetdagi oʻqish bilan parallel</span></div>
+          <ul>
+            <li data-l="en">MAAB Academy — Data Analytics course (Aug–Nov 2024).</li><li data-l="ru">MAAB Academy — курс «Аналитика данных» (авг–ноя 2024).</li><li data-l="uz">MAAB Academy — «Maʼlumotlar tahlili» kursi (2024-yil avgust–noyabr).</li>
+            <li data-l="en">School 21 — programming intensive (Jul–Aug 2025).</li><li data-l="ru">Школа 21 — интенсив по программированию (июль–авг 2025).</li><li data-l="uz">School 21 — dasturlash intensivi (2025-yil iyul–avgust).</li>
+            <li data-l="en">Skillbox — Data Science online programme (since Mar 2025).</li><li data-l="ru">Skillbox — онлайн-программа «Data Science» (с марта 2025).</li><li data-l="uz">Skillbox — «Data Science» onlayn dasturi (2025-yil martdan).</li>
+            <li data-l="en">Everest language centre — IELTS 6.0 (2023).</li><li data-l="ru">Языковой центр Everest — IELTS 6.0 (2023).</li><li data-l="uz">Everest til markazi — IELTS 6.0 (2023).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <section class="block" id="projects">
   <div class="container">
-    <div class="section-tag">03 · Избранные проекты</div>
-    <h2 class="section-title">Шесть внутренних систем, <em>каждая из которых решила реальную проблему</em>.</h2>
-    <p class="section-intro">Каждый проект построен по единому фундаментальному принципу внедрения ERP:
-      найти ручной процесс, создать его точную цифровую модель, внедрить упорядоченный воркфлоу и вывести аналитику.
-    </p>
-    <div class="proj-grid" id="project-list" aria-live="polite"></div>
+    <div class="section-tag">03 · <span data-l="en">Projects</span><span data-l="ru">Проекты</span><span data-l="uz">Loyihalar</span></div>
+    <h2 class="section-title"><span data-l="en">Projects built around <em>real business problems</em>.</span><span data-l="ru">Проекты, выросшие из <em>реальных бизнес-задач</em>.</span><span data-l="uz"><em>Haqiqiy biznes muammolari</em> asosida qurilgan loyihalar.</span></h2>
+    <p class="section-intro" data-l="en">Every card states its actual status. Prototypes are labelled as prototypes, and planned work is labelled as planned.</p><p class="section-intro" data-l="ru">У каждой карточки указан реальный статус. Прототипы помечены как прототипы, планы — как планы.</p><p class="section-intro" data-l="uz">Har bir kartada haqiqiy holat koʻrsatilgan. Prototiplar prototip, rejalar esa reja sifatida belgilangan.</p>
+    <div class="legend"><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span><span class="status s-dev"><i></i><span data-l="en">In development</span><span data-l="ru">В разработке</span><span data-l="uz">Ishlab chiqilmoqda</span></span><span class="status s-proto"><i></i><span data-l="en">Prototype</span><span data-l="ru">Прототип</span><span data-l="uz">Prototip</span></span><span class="status s-work"><i></i><span data-l="en">Current work · automation in progress</span><span data-l="ru">Текущая работа · автоматизация в процессе</span><span data-l="uz">Joriy ish · avtomatlashtirish jarayonda</span></span></div>
+    <div class="proj-grid">
+<article class="proj featured" id="budget">
+  <span class="flag"><span data-l="en">Main project</span><span data-l="ru">Главный проект</span><span data-l="uz">Asosiy loyiha</span></span>
+  <div class="proj-head"><div class="num"><span data-l="en">PROJECT 01</span><span data-l="ru">ПРОЕКТ 01</span><span data-l="uz">LOYIHA 01</span></div><span class="status s-dev"><i></i><span data-l="en">In development</span><span data-l="ru">В разработке</span><span data-l="uz">Ishlab chiqilmoqda</span></span></div>
+  <h3><span data-l="en">Predictive Budget Estimation Platform</span><span data-l="ru">Платформа прогнозирования бюджета строительства</span><span data-l="uz">Qurilish byudjetini bashorat qilish platformasi</span></h3>
+  <div class="sub"><span data-l="en">Construction cost intelligence · Python · Streamlit · ML (in development)</span><span data-l="ru">Аналитика стоимости строительства · Python · Streamlit · ML (в разработке)</span><span data-l="uz">Qurilish xarajatlari tahlili · Python · Streamlit · ML (ishlab chiqilmoqda)</span></div>
+  <p class="pitch" data-l="en">A data platform for estimating construction project budgets from historical project data and financial transactions. I am developing the predictive model — it has not been trained or deployed yet. What exists today is a working Streamlit prototype and the data foundation.</p><p class="pitch" data-l="ru">Платформа для оценки бюджетов строительных проектов на основе исторических данных по объектам и финансовых транзакций. Я разрабатываю прогнозную модель — она ещё не обучена и не развёрнута. Сейчас есть работающий прототип на Streamlit и фундамент данных.</p><p class="pitch" data-l="uz">Tarixiy loyiha maʼlumotlari va moliyaviy tranzaksiyalar asosida qurilish loyihalari byudjetini baholash platformasi. Bashorat modelini ishlab chiqyapman — u hali oʻqitilmagan va joriy etilmagan. Hozir ishlaydigan Streamlit prototipi va maʼlumotlar poydevori mavjud.</p>
+  <ol class="pipeline" aria-label="Status">
+    <li class="done"><b><span data-l="en">Working</span><span data-l="ru">Работает</span><span data-l="uz">Ishlaydi</span></b><span data-l="en">Streamlit app prototype</span><span data-l="ru">Прототип приложения на Streamlit</span><span data-l="uz">Streamlit ilova prototipi</span></li>
+    <li class="done"><b><span data-l="en">Completed</span><span data-l="ru">Готово</span><span data-l="uz">Bajarilgan</span></b><span data-l="en">Excel data import &amp; cleaning</span><span data-l="ru">Импорт и очистка данных из Excel</span><span data-l="uz">Exceldan maʼlumot importi va tozalash</span></li>
+    <li class="done"><b><span data-l="en">Designed</span><span data-l="ru">Спроектировано</span><span data-l="uz">Loyihalangan</span></b><span data-l="en">Object-level dataset architecture</span><span data-l="ru">Архитектура датасета на уровне объекта</span><span data-l="uz">Obyekt darajasidagi dataset arxitekturasi</span></li>
+    <li class="prog"><b><span data-l="en">In progress</span><span data-l="ru">В работе</span><span data-l="uz">Jarayonda</span></b><span data-l="en">WBS classification &amp; feature engineering</span><span data-l="ru">WBS-классификация и feature engineering</span><span data-l="uz">WBS tasnifi va feature engineering</span></li>
+    <li class="plan"><b><span data-l="en">Planned</span><span data-l="ru">Запланировано</span><span data-l="uz">Rejalashtirilgan</span></b><span data-l="en">XGBoost training &amp; evaluation</span><span data-l="ru">Обучение и оценка XGBoost</span><span data-l="uz">XGBoost oʻqitish va baholash</span></li>
+    <li class="plan"><b><span data-l="en">Planned</span><span data-l="ru">Запланировано</span><span data-l="uz">Rejalashtirilgan</span></b><span data-l="en">Predictive dashboard, cost breakdown, API</span><span data-l="ru">Прогнозный дашборд, разбивка затрат, API</span><span data-l="uz">Bashorat dashboardi, xarajatlar tarkibi, API</span></li>
+  </ol>
+  <dl class="dtable">
+    <dt><span data-l="en">Business problem</span><span data-l="ru">Бизнес-задача</span><span data-l="uz">Biznes muammo</span></dt><dd><span data-l="en">Preliminary budgets for new construction objects depend on manual comparison with past projects. The historical cost data exists, but it is spread across project files and payment records.</span><span data-l="ru">Предварительные бюджеты новых объектов строятся на ручном сравнении с прошлыми проектами. Исторические данные о затратах есть, но разбросаны по файлам проектов и платёжным записям.</span><span data-l="uz">Yangi obyektlarning dastlabki byudjetlari oʻtgan loyihalar bilan qoʻlda solishtirishga asoslanadi. Tarixiy xarajat maʼlumotlari bor, lekin ular loyiha fayllari va toʻlov yozuvlari boʻylab tarqalgan.</span></dd>
+    <dt><span data-l="en">Data</span><span data-l="ru">Данные</span><span data-l="uz">Maʼlumotlar</span></dt><dd><span data-l="en">≈60 completed construction projects and 122,000+ historical payment transactions. The initial Excel import and cleaning workflow is complete.</span><span data-l="ru">≈60 завершённых строительных объектов и 122 000+ исторических платёжных транзакций. Первичный процесс импорта и очистки данных из Excel завершён.</span><span data-l="uz">≈60 ta yakunlangan qurilish obyekti va 122 000+ tarixiy toʻlov tranzaksiyasi. Exceldan dastlabki import va tozalash jarayoni yakunlangan.</span></dd>
+  </dl>
+  <details class="more">
+    <summary><span data-l="en">Show details</span><span data-l="ru">Подробнее</span><span data-l="uz">Batafsil</span></summary>
+    <dl class="dtable">
+      <dt><span data-l="en">Data architecture</span><span data-l="ru">Архитектура данных</span><span data-l="uz">Maʼlumotlar arxitekturasi</span></dt><dd><span data-l="en">A wide object-level dataset: one standardised record per completed project. Key decision: the model works with standardised project-level information, not detailed engineering quantities.</span><span data-l="ru">Широкий датасет на уровне объекта: одна стандартизированная запись на каждый завершённый проект. Ключевое решение: модель работает со стандартизированной информацией уровня проекта, а не с детальными инженерными объёмами.</span><span data-l="uz">Obyekt darajasidagi keng dataset: har bir yakunlangan loyiha uchun bitta standartlashtirilgan yozuv. Asosiy qaror: model batafsil muhandislik hajmlari bilan emas, loyiha darajasidagi standartlashtirilgan maʼlumotlar bilan ishlaydi.</span></dd>
+      <dt><span data-l="en">Feature engineering</span><span data-l="ru">Feature engineering</span><span data-l="uz">Feature engineering</span></dt><dd><span data-l="en">A catalogue of ~60 candidate features, being narrowed to 25–40: object type and purpose; region and district; total building area; 4-level WBS classification; historical material, labour and equipment costs; cost structure. These are candidate categories — not all are implemented yet.</span><span data-l="ru">Каталог из ~60 кандидатных признаков, который сокращается до 25–40: тип и назначение объекта; регион и район; общая площадь; 4-уровневая WBS-классификация; исторические затраты на материалы, труд и технику; структура затрат. Это кандидатные категории — реализованы ещё не все.</span><span data-l="uz">~60 ta nomzod belgidan iborat katalog, 25–40 tagacha qisqartirilmoqda: obyekt turi va maqsadi; viloyat va tuman; umumiy maydon; 4 darajali WBS tasnifi; materiallar, mehnat va texnika boʻyicha tarixiy xarajatlar; xarajatlar tarkibi. Bular nomzod toifalar — hammasi hali amalga oshirilmagan.</span></dd>
+      <dt><span data-l="en">Prediction methodology</span><span data-l="ru">Методология прогноза</span><span data-l="uz">Bashorat metodologiyasi</span></dt><dd><span data-l="en">XGBoost (gradient boosting for tabular data) is the selected modelling approach. Training and validation have not started yet.</span><span data-l="ru">Выбранный подход к моделированию — XGBoost (градиентный бустинг для табличных данных). Обучение и валидация ещё не начаты.</span><span data-l="uz">Tanlangan modellashtirish yondashuvi — XGBoost (jadval maʼlumotlari uchun gradient boosting). Oʻqitish va validatsiya hali boshlanmagan.</span></dd>
+      <dt><span data-l="en">Application</span><span data-l="ru">Приложение</span><span data-l="uz">Ilova</span></dt><dd><span data-l="en">A Streamlit prototype for data processing and budget analysis, currently run locally. Qdrant was considered for retrieval experiments.</span><span data-l="ru">Прототип на Streamlit для обработки данных и анализа бюджета, сейчас запускается локально. Qdrant рассматривался для экспериментов с поиском данных.</span><span data-l="uz">Maʼlumotlarni qayta ishlash va byudjet tahlili uchun Streamlit prototipi, hozircha lokal ishga tushiriladi. Qdrant maʼlumot qidirish tajribalari uchun koʻrib chiqilgan.</span></dd>
+      <dt><span data-l="en">Potential value</span><span data-l="ru">Потенциальная ценность</span><span data-l="uz">Potensial qiymat</span></dt><dd><span data-l="en">Faster and more consistent preliminary estimates grounded in the company's own project history, with a WBS-level cost breakdown for planning discussions. This is the goal, not a measured result.</span><span data-l="ru">Более быстрые и последовательные предварительные оценки на основе собственной истории проектов компании, с разбивкой затрат по WBS для планирования. Это цель, а не измеренный результат.</span><span data-l="uz">Kompaniyaning oʻz loyihalar tarixiga asoslangan tezroq va izchilroq dastlabki baholar, rejalashtirish uchun WBS boʻyicha xarajatlar tarkibi bilan. Bu maqsad, oʻlchangan natija emas.</span></dd>
+    </dl>
+  </details>
+  <div class="stack"><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Excel</span><span>Power Query</span><span>XGBoost (planned)</span><span>Git / GitHub</span></div>
+  <div class="proj-links"><a href="https://github.com/abdbakhtiyor/predictive-budget-estimation" target="_blank" rel="noopener"><span data-l="en">GitHub repository ↗</span><span data-l="ru">Репозиторий на GitHub ↗</span><span data-l="uz">GitHub repozitoriysi ↗</span></a></div>
+</article>
+<article class="proj">
+  <div class="proj-head"><div class="num"><span data-l="en">PROJECT 02</span><span data-l="ru">ПРОЕКТ 02</span><span data-l="uz">LOYIHA 02</span></div><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span></div>
+  <h3><span data-l="en">AI-Powered Document Processing</span><span data-l="ru">Обработка документов с помощью ИИ</span><span data-l="uz">AI yordamida hujjatlarni qayta ishlash</span></h3>
+  <div class="sub"><span data-l="en">Gemini API · structured extraction · human-in-the-loop</span><span data-l="ru">Gemini API · структурированное извлечение · контроль человеком</span><span data-l="uz">Gemini API · tuzilgan ajratib olish · inson nazorati</span></div>
+  <p class="pitch" data-l="en">A pipeline that turns incoming PDF supplier invoices into structured records for the finance team, using the multimodal Google Gemini API.</p><p class="pitch" data-l="ru">Конвейер, который превращает входящие PDF-счета поставщиков в структурированные записи для финансового отдела с помощью мультимодального Google Gemini API.</p><p class="pitch" data-l="uz">Kiruvchi PDF hisob-fakturalarni multimodal Google Gemini API yordamida moliya boʻlimi uchun tuzilgan yozuvlarga aylantiruvchi konveyer.</p>
+  <dl class="dtable">
+    <dt><span data-l="en">Problem</span><span data-l="ru">Проблема</span><span data-l="uz">Muammo</span></dt><dd><span data-l="en">PDF invoices were retyped into spreadsheets by hand — slow and prone to typos.</span><span data-l="ru">PDF-счета перебивались в таблицы вручную — медленно и с опечатками.</span><span data-l="uz">PDF hisob-fakturalar jadvallarga qoʻlda koʻchirilardi — sekin va xatolar bilan.</span></dd>
+    <dt><span data-l="en">How it works</span><span data-l="ru">Как работает</span><span data-l="uz">Qanday ishlaydi</span></dt><dd><span data-l="en">PDF → Gemini extraction with a structured prompt → JSON validation → write to Google Sheets → review by finance staff before use.</span><span data-l="ru">PDF → извлечение через Gemini по структурированному промпту → валидация JSON → запись в Google Sheets → проверка сотрудником финотдела перед использованием.</span><span data-l="uz">PDF → tuzilgan prompt orqali Gemini bilan ajratish → JSON validatsiyasi → Google Sheetsga yozish → foydalanishdan oldin moliya xodimi tekshiruvi.</span></dd>
+  </dl>
+  <details class="more">
+    <summary><span data-l="en">Show details</span><span data-l="ru">Подробнее</span><span data-l="uz">Batafsil</span></summary>
+    <dl class="dtable">
+      <dt><span data-l="en">AI component</span><span data-l="ru">ИИ-компонент</span><span data-l="uz">AI komponenti</span></dt><dd><span data-l="en">Prompt engineering for structured extraction, a fixed JSON output schema, and error handling for unreadable or incomplete fields.</span><span data-l="ru">Промпт-инжиниринг для структурированного извлечения, фиксированная JSON-схема ответа и обработка нечитаемых или неполных полей.</span><span data-l="uz">Tuzilgan ajratish uchun prompt engineering, qatʼiy JSON javob sxemasi va oʻqib boʻlmaydigan yoki toʻliq boʻlmagan maydonlarni qayta ishlash.</span></dd>
+      <dt><span data-l="en">Human verification</span><span data-l="ru">Проверка человеком</span><span data-l="uz">Inson tekshiruvi</span></dt><dd><span data-l="en">Finance staff review the extracted records before they are used. AI speeds up data entry; people stay accountable for the numbers.</span><span data-l="ru">Финансовые сотрудники проверяют извлечённые записи до использования. ИИ ускоряет ввод, а ответственность за цифры остаётся за людьми.</span><span data-l="uz">Moliya xodimlari ajratilgan yozuvlarni foydalanishdan oldin tekshiradi. AI kiritishni tezlashtiradi, raqamlar uchun masʼuliyat odamlarda qoladi.</span></dd>
+      <dt><span data-l="en">My role</span><span data-l="ru">Моя роль</span><span data-l="uz">Mening rolim</span></dt><dd><span data-l="en">Sole developer: pipeline architecture, prompt design, data error handling.</span><span data-l="ru">Единственный разработчик: архитектура конвейера, проектирование промптов, обработка ошибок данных.</span><span data-l="uz">Yagona dasturchi: konveyer arxitekturasi, promptlarni loyihalash, maʼlumot xatolarini qayta ishlash.</span></dd>
+      <dt><span data-l="en">Business value</span><span data-l="ru">Ценность для бизнеса</span><span data-l="uz">Biznes qiymati</span></dt><dd><span data-l="en">Less manual typing for the target document category, and a reusable extraction pattern for other document types.</span><span data-l="ru">Меньше ручного ввода для целевой категории документов и переиспользуемый шаблон извлечения для других типов документов.</span><span data-l="uz">Maqsadli hujjat toifasi uchun kamroq qoʻlda kiritish va boshqa hujjat turlari uchun qayta ishlatiladigan ajratish shabloni.</span></dd>
+    </dl>
+  </details>
+  <div class="stack"><span>Google Gemini API</span><span>Google Apps Script</span><span>Google Sheets</span><span>JSON</span><span>Prompt Engineering</span></div>
+</article>
+<article class="proj">
+  <div class="proj-head"><div class="num"><span data-l="en">PROJECT 03</span><span data-l="ru">ПРОЕКТ 03</span><span data-l="uz">LOYIHA 03</span></div><span class="status s-work"><i></i><span data-l="en">Current work · automation in progress</span><span data-l="ru">Текущая работа · автоматизация в процессе</span><span data-l="uz">Joriy ish · avtomatlashtirish jarayonda</span></span></div>
+  <h3><span data-l="en">Procurement &amp; Financial Reporting Automation</span><span data-l="ru">Автоматизация отчётности по закупкам и финансам</span><span data-l="uz">Xaridlar va moliyaviy hisobotlarni avtomatlashtirish</span></h3>
+  <div class="sub"><span data-l="en">1C ERP · 1C Accounting · Excel · Power Query</span><span data-l="ru">1C ERP · 1С:Бухгалтерия · Excel · Power Query</span><span data-l="uz">1C ERP · 1C Buxgalteriya · Excel · Power Query</span></div>
+  <p class="pitch" data-l="en">My current day-to-day work at Discover Invest Global, and the automation I am building on top of it. The left side is what I do now; the right side is clearly marked as direction, not finished systems.</p><p class="pitch" data-l="ru">Моя текущая ежедневная работа в Discover Invest Global и автоматизация, которую я строю поверх неё. Слева — то, что я делаю сейчас; справа — направление развития, а не готовые системы.</p><p class="pitch" data-l="uz">Discover Invest Globaldagi kundalik ishim va uning ustiga qurayotgan avtomatlashtirish. Chapda — hozir nima qilayotganim; oʻngda — tayyor tizimlar emas, rivojlanish yoʻnalishi.</p>
+  <div class="split">
+    <div class="now">
+      <h4>● <span data-l="en">Current work</span><span data-l="ru">Текущая работа</span><span data-l="uz">Joriy ish</span></h4>
+      <ul>
+        <li data-l="en">Procurement and supplier reports built from 1C ERP and 1C Accounting exports.</li><li data-l="ru">Отчёты по закупкам и поставщикам на основе выгрузок из 1C ERP и 1С:Бухгалтерии.</li><li data-l="uz">1C ERP va 1C Buxgalteriyadan olingan maʼlumotlar asosida xaridlar va yetkazib beruvchilar hisobotlari.</li>
+        <li data-l="en">Monitoring supplier debts and advances to suppliers.</li><li data-l="ru">Мониторинг задолженности перед поставщиками и выданных авансов.</li><li data-l="uz">Yetkazib beruvchilar oldidagi qarzdorlik va berilgan avanslar monitoringi.</li>
+        <li data-l="en">Recurring reports, e.g. supplier payables and unclosed goods-and-materials invoices by responsible buyer.</li><li data-l="ru">Регулярные отчёты — например, по кредиторской задолженности и незакрытым счетам-фактурам ТМЦ в разрезе ответственных.</li><li data-l="uz">Muntazam hisobotlar — masalan, kreditorlik qarzi va masʼul xodimlar kesimida yopilmagan TMB hisob-fakturalari.</li>
+        <li data-l="en">Processing large data exports in Excel.</li><li data-l="ru">Обработка больших выгрузок данных в Excel.</li><li data-l="uz">Katta hajmdagi maʼlumotlarni Excelda qayta ishlash.</li>
+      </ul>
+    </div>
+    <div class="concept">
+      <h4>◌ <span data-l="en">Automation direction</span><span data-l="ru">Направление автоматизации</span><span data-l="uz">Avtomatlashtirish yoʻnalishi</span></h4>
+      <ul>
+        <li data-l="en">Power Query flows that consolidate 1C exports into one model instead of copy-paste.</li><li data-l="ru">Потоки Power Query, объединяющие выгрузки 1С в одну модель вместо копирования вручную.</li><li data-l="uz">1C maʼlumotlarini qoʻlda nusxalash oʻrniga bitta modelga birlashtiruvchi Power Query oqimlari.</li>
+        <li data-l="en">Python / Pandas scripts for reconciliation and debt ageing.</li><li data-l="ru">Скрипты Python / Pandas для сверки и анализа задолженности по срокам.</li><li data-l="uz">Solishtirish va qarzdorlikni muddatlar boʻyicha tahlil qilish uchun Python / Pandas skriptlari.</li>
+        <li data-l="en">Automatic checks that flag mismatches before a report goes out.</li><li data-l="ru">Автоматические проверки, которые находят расхождения до отправки отчёта.</li><li data-l="uz">Hisobot yuborilishidan oldin nomuvofiqliklarni aniqlaydigan avtomatik tekshiruvlar.</li>
+        <li data-l="en">Fewer repetitive manual steps and more consistent report accuracy.</li><li data-l="ru">Меньше повторяющихся ручных операций и более стабильная точность отчётов.</li><li data-l="uz">Kamroq takroriy qoʻl mehnati va barqarorroq hisobot aniqligi.</li>
+      </ul>
+      <p class="note" data-l="en">Concept and work in progress — not a finished system.</p><p class="note" data-l="ru">Концепция и работа в процессе — не готовая система.</p><p class="note" data-l="uz">Konsepsiya va jarayondagi ish — tayyor tizim emas.</p>
+    </div>
+  </div>
+  <div class="stack"><span>1C ERP</span><span>1C Accounting</span><span>Excel</span><span>Power Query</span><span>Python</span><span>Pandas</span></div>
+</article>
+<article class="proj">
+  <div class="proj-head"><div class="num"><span data-l="en">PROJECT 04</span><span data-l="ru">ПРОЕКТ 04</span><span data-l="uz">LOYIHA 04</span></div><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span></div>
+  <h3><span data-l="en">Business Process Automation</span><span data-l="ru">Автоматизация бизнес-процессов</span><span data-l="uz">Biznes jarayonlarini avtomatlashtirish</span></h3>
+  <div class="sub"><span data-l="en">Five internal tools built at Enter Engineering</span><span data-l="ru">Пять внутренних инструментов, созданных в Enter Engineering</span><span data-l="uz">Enter Engineeringda yaratilgan beshta ichki vosita</span></div>
+  <p class="pitch" data-l="en">Each tool follows the same pattern: find a manual process, model it as data, replace it with a structured workflow, and report the result.</p><p class="pitch" data-l="ru">Каждый инструмент построен по одной схеме: найти ручной процесс, смоделировать его как данные, заменить структурированным воркфлоу и вывести отчётность.</p><p class="pitch" data-l="uz">Har bir vosita bir xil sxema asosida qurilgan: qoʻlda bajariladigan jarayonni topish, uni maʼlumot sifatida modellashtirish, tuzilgan ish oqimi bilan almashtirish va natijani hisobotga chiqarish.</p>
+  <div class="minis">
+    <div class="mini"><div class="top"><h4><span data-l="en">Electricity accounting system</span><span data-l="ru">Система учёта электроэнергии</span><span data-l="uz">Elektr energiyasi hisobi tizimi</span></h4><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span></div>
+      <p><b><span data-l="en">Problem:</span><span data-l="ru">Проблема:</span><span data-l="uz">Muammo:</span></b> <span data-l="en">Spreadsheets in accounting and on site disagreed; management had no current view.</span><span data-l="ru">Таблицы бухгалтерии и площадок расходились; у руководства не было актуальной картины.</span><span data-l="uz">Buxgalteriya va obyekt jadvallari bir-biriga mos kelmasdi; rahbariyatda dolzarb maʼlumot yoʻq edi.</span></p>
+      <p><b><span data-l="en">Solution:</span><span data-l="ru">Решение:</span><span data-l="uz">Yechim:</span></b> <span data-l="en">One data source with simple input forms for site staff and consolidated reporting for management.</span><span data-l="ru">Единый источник данных с простыми формами ввода для площадок и сводной отчётностью для руководства.</span><span data-l="uz">Obyekt xodimlari uchun oddiy kiritish shakllari va rahbariyat uchun umumlashtirilgan hisobotlarga ega yagona maʼlumot manbai.</span></p>
+      <p><b><span data-l="en">Value:</span><span data-l="ru">Ценность:</span><span data-l="uz">Qiymat:</span></b> <span data-l="en">Consumption, payments and limits per site in one place.</span><span data-l="ru">Потребление, оплаты и лимиты по объектам — в одном месте.</span><span data-l="uz">Obyektlar boʻyicha isteʼmol, toʻlovlar va limitlar — bir joyda.</span></p></div>
+    <div class="mini"><div class="top"><h4><span data-l="en">Telegram KPI &amp; alert bot</span><span data-l="ru">Telegram-бот KPI и оповещений</span><span data-l="uz">KPI va ogohlantirish Telegram-boti</span></h4><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span></div>
+      <p><b><span data-l="en">Problem:</span><span data-l="ru">Проблема:</span><span data-l="uz">Muammo:</span></b> <span data-l="en">Key figures were collected by hand towards the end of the week.</span><span data-l="ru">Ключевые цифры собирались вручную к концу недели.</span><span data-l="uz">Asosiy koʻrsatkichlar hafta oxirida qoʻlda yigʻilardi.</span></p>
+      <p><b><span data-l="en">Solution:</span><span data-l="ru">Решение:</span><span data-l="uz">Yechim:</span></b> <span data-l="en">Scheduled jobs calculate metrics, format messages and send alerts on critical deviations.</span><span data-l="ru">Задания по расписанию считают метрики, форматируют сообщения и шлют оповещения о критических отклонениях.</span><span data-l="uz">Rejalashtirilgan vazifalar koʻrsatkichlarni hisoblaydi, xabarlarni formatlaydi va jiddiy ogʻishlar haqida ogohlantiradi.</span></p>
+      <p><b><span data-l="en">Value:</span><span data-l="ru">Ценность:</span><span data-l="uz">Qiymat:</span></b> <span data-l="en">Management sees daily figures without waiting for a weekly report.</span><span data-l="ru">Руководство видит ежедневные цифры, не дожидаясь недельного отчёта.</span><span data-l="uz">Rahbariyat haftalik hisobotni kutmasdan kundalik koʻrsatkichlarni koʻradi.</span></p></div>
+    <div class="mini"><div class="top"><h4><span data-l="en">Electronic document signing</span><span data-l="ru">Электронное подписание документов</span><span data-l="uz">Hujjatlarni elektron imzolash</span></h4><span class="status s-proto"><i></i><span data-l="en">Prototype</span><span data-l="ru">Прототип</span><span data-l="uz">Prototip</span></span></div>
+      <p><b><span data-l="en">Problem:</span><span data-l="ru">Проблема:</span><span data-l="uz">Muammo:</span></b> <span data-l="en">Acts and requests with regional power companies needed physical courier delivery.</span><span data-l="ru">Акты и заявки с региональными электросетями требовали курьерской доставки бумаг.</span><span data-l="uz">Hududiy elektr tarmoqlari bilan dalolatnoma va arizalar kurer orqali yetkazilishi kerak edi.</span></p>
+      <p><b><span data-l="en">Solution:</span><span data-l="ru">Решение:</span><span data-l="uz">Yechim:</span></b> <span data-l="en">Web form → signature capture → structured storage with automatic PDF generation.</span><span data-l="ru">Веб-форма → фиксация подписи → структурированное хранение с автоматической генерацией PDF.</span><span data-l="uz">Veb-shakl → imzoni qayd etish → avtomatik PDF yaratish bilan tuzilgan saqlash.</span></p>
+      <p><b><span data-l="en">Value:</span><span data-l="ru">Ценность:</span><span data-l="uz">Qiymat:</span></b> <span data-l="en">Concept validated for pilot processes; groundwork for scaling.</span><span data-l="ru">Концепт подтверждён на пилотных процессах; база для масштабирования.</span><span data-l="uz">Konsepsiya pilot jarayonlarda tasdiqlangan; kengaytirish uchun asos.</span></p></div>
+    <div class="mini"><div class="top"><h4><span data-l="en">Transformer loss calculator</span><span data-l="ru">Калькулятор потерь в трансформаторах</span><span data-l="uz">Transformator yoʻqotishlari kalkulyatori</span></h4><span class="status s-impl"><i></i><span data-l="en">Implemented · Enter Engineering</span><span data-l="ru">Внедрено · Enter Engineering</span><span data-l="uz">Joriy etilgan · Enter Engineering</span></span></div>
+      <p><b><span data-l="en">Problem:</span><span data-l="ru">Проблема:</span><span data-l="uz">Muammo:</span></b> <span data-l="en">Each engineer calculated losses in their own Excel file with different formulas.</span><span data-l="ru">Каждый инженер считал потери в своём Excel-файле по своим формулам.</span><span data-l="uz">Har bir muhandis yoʻqotishlarni oʻz Excel faylida turli formulalar bilan hisoblardi.</span></p>
+      <p><b><span data-l="en">Solution:</span><span data-l="ru">Решение:</span><span data-l="uz">Yechim:</span></b> <span data-l="en">A web form with input validation and one approved calculation method.</span><span data-l="ru">Веб-форма с валидацией ввода и единой утверждённой методикой расчёта.</span><span data-l="uz">Kiritish validatsiyasi va yagona tasdiqlangan hisoblash usuliga ega veb-shakl.</span></p>
+      <p><b><span data-l="en">Value:</span><span data-l="ru">Ценность:</span><span data-l="uz">Qiymat:</span></b> <span data-l="en">Same inputs, same method, same output format for everyone.</span><span data-l="ru">Одинаковые входные данные, методика и формат результата для всех.</span><span data-l="uz">Hamma uchun bir xil kiritish, usul va natija formati.</span></p></div>
+  </div>
+  <p class="pitch" data-l="en">Plus a reusable script toolkit: document generation, PDF export, dynamic QR codes and scheduled emails.</p><p class="pitch" data-l="ru">Плюс набор переиспользуемых скриптов: генерация документов, экспорт в PDF, динамические QR-коды и регламентные рассылки.</p><p class="pitch" data-l="uz">Shuningdek, qayta ishlatiladigan skriptlar toʻplami: hujjat generatsiyasi, PDF eksport, dinamik QR-kodlar va rejalashtirilgan xabarlar.</p>
+  <div class="stack"><span>Google Apps Script</span><span>Telegram Bot API</span><span>REST APIs</span><span>HTML / JS</span><span>PDF generation</span><span>Scheduled jobs</span><span>PostgreSQL</span><span>Power BI</span></div>
+</article>
+<article class="proj">
+  <div class="proj-head"><div class="num"><span data-l="en">PROJECT 05</span><span data-l="ru">ПРОЕКТ 05</span><span data-l="uz">LOYIHA 05</span></div><span class="status s-cap"><i></i><span data-l="en">Capability overview</span><span data-l="ru">Обзор компетенций</span><span data-l="uz">Imkoniyatlar sharhi</span></span></div>
+  <h3><span data-l="en">Data Analytics &amp; BI</span><span data-l="ru">Аналитика данных и BI</span><span data-l="uz">Maʼlumotlar tahlili va BI</span></h3>
+  <div class="sub"><span data-l="en">How I take data from raw export to a decision</span><span data-l="ru">Как я довожу данные от сырой выгрузки до решения</span><span data-l="uz">Maʼlumotni xom eksportdan qarorgacha qanday yetkazaman</span></div>
+  <p class="pitch" data-l="en">The same reporting workflow runs through all of my projects. The dashboards themselves contain internal company data, so no screenshots are published here.</p><p class="pitch" data-l="ru">Один и тот же процесс работы с отчётностью проходит через все мои проекты. Сами дашборды содержат внутренние данные компаний, поэтому скриншоты здесь не публикуются.</p><p class="pitch" data-l="uz">Barcha loyihalarimda bir xil hisobot jarayoni qoʻllanadi. Dashboardlarning oʻzi kompaniyalarning ichki maʼlumotlarini oʻz ichiga oladi, shuning uchun skrinshotlar bu yerda eʼlon qilinmaydi.</p>
+  <ol class="flow">
+    <li><b><span data-l="en">Source</span><span data-l="ru">Источник</span><span data-l="uz">Manba</span></b><span><span data-l="en">1C exports, Excel, Google Sheets, APIs, sensor data</span><span data-l="ru">Выгрузки 1С, Excel, Google Sheets, API, данные датчиков</span><span data-l="uz">1C eksportlari, Excel, Google Sheets, API, datchik maʼlumotlari</span></span></li>
+    <li><b><span data-l="en">Clean</span><span data-l="ru">Очистка</span><span data-l="uz">Tozalash</span></b><span><span data-l="en">Power Query, Pandas, SQL: types, duplicates, gaps</span><span data-l="ru">Power Query, Pandas, SQL: типы, дубли, пропуски</span><span data-l="uz">Power Query, Pandas, SQL: turlar, dublikatlar, boʻshliqlar</span></span></li>
+    <li><b><span data-l="en">Model</span><span data-l="ru">Модель</span><span data-l="uz">Model</span></b><span><span data-l="en">One record per entity, consistent keys</span><span data-l="ru">Одна запись на объект, единые ключи</span><span data-l="uz">Har bir obyektga bitta yozuv, yagona kalitlar</span></span></li>
+    <li><b><span data-l="en">Visualise</span><span data-l="ru">Визуализация</span><span data-l="uz">Vizualizatsiya</span></b><span><span data-l="en">Power BI, Looker Studio, Excel charts</span><span data-l="ru">Power BI, Looker Studio, графики Excel</span><span data-l="uz">Power BI, Looker Studio, Excel grafiklari</span></span></li>
+    <li><b><span data-l="en">Deliver</span><span data-l="ru">Доставка</span><span data-l="uz">Yetkazish</span></b><span><span data-l="en">Dashboards, Excel reports, Telegram summaries</span><span data-l="ru">Дашборды, отчёты Excel, сводки в Telegram</span><span data-l="uz">Dashboardlar, Excel hisobotlari, Telegram xulosalari</span></span></li>
+  </ol>
+  <dl class="dtable">
+    <dt><span data-l="en">Applied in</span><span data-l="ru">Где применялось</span><span data-l="uz">Qayerda qoʻllangan</span></dt><dd><span data-l="en">Management reporting for the electricity accounting system (Power BI) · procurement and supplier reporting from 1C (Excel, Power Query) · data preparation for the budget platform (Pandas) · IoT parking dashboard (occupancy, utilisation, potential revenue).</span><span data-l="ru">Управленческая отчётность системы учёта электроэнергии (Power BI) · отчётность по закупкам и поставщикам из 1С (Excel, Power Query) · подготовка данных для платформы прогнозирования бюджета (Pandas) · дашборд IoT-парковки (занятость, утилизация, потенциальная выручка).</span><span data-l="uz">Elektr energiyasi hisobi tizimi uchun boshqaruv hisobotlari (Power BI) · 1Cdan xaridlar va yetkazib beruvchilar hisobotlari (Excel, Power Query) · byudjet platformasi uchun maʼlumot tayyorlash (Pandas) · IoT avtoturargoh dashboardi (bandlik, foydalanish, potensial daromad).</span></dd>
+  </dl>
+  <div class="stack"><span>Excel</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Pandas</span><span>Power BI</span><span>Looker Studio</span></div>
+</article>
+<article class="proj">
+  <div class="proj-head"><div class="num"><span data-l="en">ACADEMIC</span><span data-l="ru">АКАДЕМИЧЕСКИЙ</span><span data-l="uz">AKADEMIK</span></div><span class="status s-acad"><i></i><span data-l="en">Academic · completed</span><span data-l="ru">Академический · завершён</span><span data-l="uz">Akademik · yakunlangan</span></span></div>
+  <h3><span data-l="en">IoT Smart Parking Monitoring — diploma project</span><span data-l="ru">IoT-мониторинг умной парковки — дипломный проект</span><span data-l="uz">IoT aqlli avtoturargoh monitoringi — diplom loyihasi</span></h3>
+  <p class="pitch" data-l="en">An end-to-end IoT prototype at TSUE: simulated sensors → REST API → central database → dashboard with occupancy, utilisation and potential-revenue metrics. My role: lead developer and data analyst.</p><p class="pitch" data-l="ru">Сквозной IoT-прототип в ТГЭУ: симуляция датчиков → REST API → центральная БД → дашборд с метриками занятости, утилизации и потенциальной выручки. Моя роль: ведущий разработчик и аналитик данных.</p><p class="pitch" data-l="uz">TDIUdagi toʻliq IoT prototip: datchiklar simulyatsiyasi → REST API → markaziy maʼlumotlar bazasi → bandlik, foydalanish va potensial daromad koʻrsatkichlari bilan dashboard. Mening rolim: yetakchi dasturchi va maʼlumotlar tahlilchisi.</p>
+  <div class="stack"><span>ESP32 / simulation</span><span>REST APIs</span><span>PostgreSQL</span><span>Power BI</span></div>
+</article></div>
   </div>
 </section>
 
 <section class="block" id="skills">
   <div class="container">
-    <div class="section-tag">04 · Навыки</div>
-    <h2 class="section-title">Честный <em>технологический стек</em>.</h2>
-    <p class="section-intro">Никаких размытых формулировок «знаком с темой». Все, что написано ниже, я готов защитить на техническом интервью.</p>
-    <div class="skill-grid" id="skill-list" aria-live="polite"></div>
+    <div class="section-tag">04 · <span data-l="en">Skills</span><span data-l="ru">Навыки</span><span data-l="uz">Koʻnikmalar</span></div>
+    <h2 class="section-title"><span data-l="en">An honest <em>technology stack</em>.</span><span data-l="ru">Честный <em>технологический стек</em>.</span><span data-l="uz">Halol <em>texnologik stek</em>.</span></h2>
+    <p class="section-intro" data-l="en">Three levels, no inflated labels. Practical experience means I have used it in real work; working knowledge means I use it confidently on my own projects; currently learning means exactly that.</p><p class="section-intro" data-l="ru">Три уровня, без завышенных оценок. Практический опыт — использовал в реальной работе; рабочие знания — уверенно применяю в своих проектах; изучаю сейчас — ровно то, что написано.</p><p class="section-intro" data-l="uz">Uch daraja, oshirib koʻrsatishsiz. Amaliy tajriba — haqiqiy ishda foydalanganman; ishchi bilim — oʻz loyihalarimda ishonch bilan qoʻllayman; hozir oʻrganyapman — aynan shunday.</p>
+    <div class="skill-legend"><span class="lp"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span><span class="lw"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span><span class="ll"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></div>
+    <div class="skill-cats"><div class="cat"><span class="ck">01</span><h3><span data-l="en">AI &amp; LLM Technologies</span><span data-l="ru">ИИ и LLM-технологии</span><span data-l="uz">AI va LLM texnologiyalari</span></h3><ul><li class="lv-p"><span class="sn">ChatGPT · Claude · Gemini</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn"><span data-l="en">Prompt engineering</span><span data-l="ru">Промпт-инжиниринг</span><span data-l="uz">Prompt engineering</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn">Gemini API</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn"><span data-l="en">AI document processing</span><span data-l="ru">Обработка документов с ИИ</span><span data-l="uz">AI bilan hujjatlarni qayta ishlash</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-l"><span class="sn"><span data-l="en">LLM fundamentals</span><span data-l="ru">Основы LLM</span><span data-l="uz">LLM asoslari</span></span><span class="sl"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></li><li class="lv-l"><span class="sn"><span data-l="en">RAG concepts</span><span data-l="ru">Концепции RAG</span><span data-l="uz">RAG konsepsiyalari</span></span><span class="sl"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></li><li class="lv-l"><span class="sn"><span data-l="en">Qdrant · vector databases</span><span data-l="ru">Qdrant · векторные БД</span><span data-l="uz">Qdrant · vektor bazalari</span></span><span class="sl"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></li></ul></div><div class="cat"><span class="ck">02</span><h3><span data-l="en">Data Analytics</span><span data-l="ru">Аналитика данных</span><span data-l="uz">Maʼlumotlar tahlili</span></h3><ul><li class="lv-p"><span class="sn"><span data-l="en">Excel · advanced formulas</span><span data-l="ru">Excel · сложные формулы</span><span data-l="uz">Excel · murakkab formulalar</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-w"><span class="sn">Power Query</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">SQL</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">Python</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">Pandas</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn"><span data-l="en">Data cleaning &amp; transformation</span><span data-l="ru">Очистка и трансформация данных</span><span data-l="uz">Maʼlumotlarni tozalash va oʻzgartirish</span></span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li></ul></div><div class="cat"><span class="ck">03</span><h3><span data-l="en">Business Intelligence</span><span data-l="ru">Business Intelligence</span><span data-l="uz">Business Intelligence</span></h3><ul><li class="lv-p"><span class="sn"><span data-l="en">Management reporting</span><span data-l="ru">Управленческая отчётность</span><span data-l="uz">Boshqaruv hisobotlari</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-w"><span class="sn">Power BI</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">Looker Studio</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn"><span data-l="en">Data visualisation</span><span data-l="ru">Визуализация данных</span><span data-l="uz">Maʼlumotlarni vizualizatsiya qilish</span></span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li></ul></div><div class="cat"><span class="ck">04</span><h3><span data-l="en">Programming &amp; Automation</span><span data-l="ru">Программирование и автоматизация</span><span data-l="uz">Dasturlash va avtomatlashtirish</span></h3><ul><li class="lv-p"><span class="sn">Google Apps Script</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn">Telegram Bot API</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn">REST APIs · JSON</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn">VS Code · Antigravity IDE / CLI</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-w"><span class="sn">Streamlit</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">HTML · CSS · JavaScript</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn">Git · GitHub</span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-l"><span class="sn">Docker</span><span class="sl"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></li></ul></div><div class="cat"><span class="ck">05</span><h3><span data-l="en">Enterprise Systems</span><span data-l="ru">Корпоративные системы</span><span data-l="uz">Korporativ tizimlar</span></h3><ul><li class="lv-p"><span class="sn">1C ERP</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn"><span data-l="en">1C Accounting</span><span data-l="ru">1С:Бухгалтерия</span><span data-l="uz">1C Buxgalteriya</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn">Google Workspace</span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn"><span data-l="en">Corporate document workflows</span><span data-l="ru">Корпоративный документооборот</span><span data-l="uz">Korporativ hujjat aylanishi</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li></ul></div><div class="cat"><span class="ck">06</span><h3><span data-l="en">Business Process Optimisation</span><span data-l="ru">Оптимизация бизнес-процессов</span><span data-l="uz">Biznes jarayonlarini optimallashtirish</span></h3><ul><li class="lv-p"><span class="sn"><span data-l="en">Requirements from non-technical teams</span><span data-l="ru">Сбор требований у нетехнических команд</span><span data-l="uz">Texnik boʻlmagan jamoalardan talablar yigʻish</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-p"><span class="sn"><span data-l="en">Supplier debt monitoring</span><span data-l="ru">Мониторинг задолженности поставщикам</span><span data-l="uz">Yetkazib beruvchilar qarzdorligi monitoringi</span></span><span class="sl"><span data-l="en">Practical experience</span><span data-l="ru">Практический опыт</span><span data-l="uz">Amaliy tajriba</span></span></li><li class="lv-w"><span class="sn"><span data-l="en">Process mapping · BPMN</span><span data-l="ru">Картирование процессов · BPMN</span><span data-l="uz">Jarayonlarni xaritalash · BPMN</span></span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-w"><span class="sn"><span data-l="en">Accounting fundamentals</span><span data-l="ru">Основы бухучёта</span><span data-l="uz">Buxgalteriya asoslari</span></span><span class="sl"><span data-l="en">Working knowledge</span><span data-l="ru">Рабочие знания</span><span data-l="uz">Ishchi bilim</span></span></li><li class="lv-l"><span class="sn"><span data-l="en">AI tools in depth</span><span data-l="ru">Глубокое освоение ИИ-инструментов</span><span data-l="uz">AI vositalarini chuqur oʻrganish</span></span><span class="sl"><span data-l="en">Currently learning</span><span data-l="ru">Изучаю сейчас</span><span data-l="uz">Hozir oʻrganyapman</span></span></li></ul></div></div>
+    <div class="langs">
+      <div><b><span data-l="en">Uzbek</span><span data-l="ru">Узбекский</span><span data-l="uz">Oʻzbek tili</span></b><span><span data-l="en">Native</span><span data-l="ru">Родной</span><span data-l="uz">Ona tili</span></span></div>
+      <div><b><span data-l="en">Russian</span><span data-l="ru">Русский</span><span data-l="uz">Rus tili</span></b><span><span data-l="en">Fluent · C1</span><span data-l="ru">Свободно · C1</span><span data-l="uz">Erkin · C1</span></span></div>
+      <div><b><span data-l="en">English</span><span data-l="ru">Английский</span><span data-l="uz">Ingliz tili</span></b><span>Upper-Intermediate · B2 · IELTS 6.0</span></div>
+    </div>
   </div>
 </section>
 
 <section class="block" id="recognition">
   <div class="container">
-    <div class="section-tag">05 · Признание</div>
-    <h2 class="section-title">Официальные подтверждения, <em>которые можно проверить</em>.</h2>
-    <div class="recog" id="achievement-list" aria-live="polite"></div>
+    <div class="section-tag">05 · <span data-l="en">Recognition</span><span data-l="ru">Признание</span><span data-l="uz">Eʼtirof</span></div>
+    <h2 class="section-title"><span data-l="en">Official recognition <em>you can verify</em>.</span><span data-l="ru">Официальные подтверждения, <em>которые можно проверить</em>.</span><span data-l="uz"><em>Tekshirish mumkin boʻlgan</em> rasmiy eʼtiroflar.</span></h2>
+    <div class="recog">
+      <div class="card"><div class="badge">★</div>
+        <h4><span data-l="en">Certificate of Honour</span><span data-l="ru">Почётная грамота</span><span data-l="uz">Faxriy yorliq</span></h4>
+        <p data-l="en">For conscientious work, high professionalism and a significant personal contribution to the industry. Presented on Communications Workers' Day, signed by R.T. Musaev, Head of the Communication Systems Department.</p><p data-l="ru">За добросовестный труд, высокий профессионализм и значительный личный вклад в развитие отрасли. Вручена в День работников связи, подписана руководителем Управления систем связи Мусаевым Р.Т.</p><p data-l="uz">Vijdonan mehnati, yuksak professionalligi va sohaga qoʻshgan salmoqli shaxsiy hissasi uchun. Aloqa xodimlari kunida topshirilgan, Aloqa tizimlari boshqarmasi rahbari R.T. Musayev tomonidan imzolangan.</p>
+        <div class="src">Enter Engineering · <span data-l="en">7 May 2026</span><span data-l="ru">07 мая 2026</span><span data-l="uz">2026-yil 7-may</span></div></div>
+      <div class="card"><div class="badge">✎</div>
+        <h4><span data-l="en">Dean's recommendation letter</span><span data-l="ru">Рекомендательное письмо декана</span><span data-l="uz">Dekanning tavsiyanomasi</span></h4>
+        <p data-l="en">Official recommendation confirming academic performance, project work, professional maturity and leadership — Faculty of Digital Economy and Information Technologies.</p><p data-l="ru">Официальная рекомендация, подтверждающая академические успехи, проектную деятельность, профессиональную зрелость и лидерские качества — факультет цифровой экономики и информационных технологий.</p><p data-l="uz">Akademik yutuqlar, loyiha faoliyati, kasbiy yetuklik va yetakchilik fazilatlarini tasdiqlovchi rasmiy tavsiyanoma — Raqamli iqtisodiyot va axborot texnologiyalari fakulteti.</p>
+        <div class="src"><span data-l="en">TSUE · N.G. Akbarov · 1 Apr 2026</span><span data-l="ru">ТГЭУ · Акбаров Н.Г. · 01 апреля 2026</span><span data-l="uz">TDIU · N.G. Akbarov · 2026-yil 1-aprel</span></div></div>
+      <div class="card"><div class="badge">✉</div>
+        <h4><span data-l="en">Internship confirmation letter</span><span data-l="ru">Письмо-подтверждение о практике</span><span data-l="uz">Amaliyot tasdiqnomasi</span></h4>
+        <p data-l="en">Official letter from Enter Engineering to the Rector of TSUE noting data-processing automation scripts, API integration and workflow optimisation during the qualification internship.</p><p data-l="ru">Официальное письмо Enter Engineering на имя ректора ТГЭУ, отмечающее скрипты автоматизации обработки данных, интеграцию API и оптимизацию воркфлоу в ходе квалификационной практики.</p><p data-l="uz">Enter Engineeringning TDIU rektori nomiga rasmiy maktubi — malakaviy amaliyot davomida maʼlumotlarni qayta ishlashni avtomatlashtirish skriptlari, API integratsiyasi va ish oqimlarini optimallashtirish qayd etilgan.</p>
+        <div class="src">Enter Engineering → <span data-l="en">TSUE · 8 May 2026</span><span data-l="ru">ТГЭУ · 08 мая 2026</span><span data-l="uz">TDIU · 2026-yil 8-may</span></div></div>
+    </div>
   </div>
 </section>
 
 <section class="block" id="education">
   <div class="container">
-    <div class="section-tag">06 · Образование и сертификаты</div>
-    <h2 class="section-title">Академическая база и <em>постоянное самообучение</em>.</h2>
-    <div class="edu" id="education-list" aria-live="polite"></div>
+    <div class="section-tag">06 · <span data-l="en">Education &amp; training</span><span data-l="ru">Образование и обучение</span><span data-l="uz">Taʼlim va oʻqish</span></div>
+    <h2 class="section-title"><span data-l="en">Academic foundation and <em>continuous learning</em>.</span><span data-l="ru">Академическая база и <em>постоянное обучение</em>.</span><span data-l="uz">Akademik poydevor va <em>uzluksiz oʻrganish</em>.</span></h2>
+    <div class="edu">
+      <div class="edu-block">
+        <h3><span data-l="en">Bachelor's degree — Information Systems and Technologies</span><span data-l="ru">Бакалавриат — Информационные системы и технологии</span><span data-l="uz">Bakalavr — Axborot tizimlari va texnologiyalari</span></h3>
+        <div class="org"><span data-l="en">Tashkent State University of Economics</span><span data-l="ru">Ташкентский государственный экономический университет</span><span data-l="uz">Toshkent davlat iqtisodiyot universiteti</span> · GPA 4.8 / 5.0</div>
+        <ul>
+          <li><span data-l="en">Faculty of Digital Economy and Information Technologies</span><span data-l="ru">Факультет цифровой экономики и информационных технологий</span><span data-l="uz">Raqamli iqtisodiyot va axborot texnologiyalari fakulteti</span> <span class="y">2022 — 2026</span></li>
+          <li><span data-l="en">Databases · Big Data · Web development</span><span data-l="ru">Базы данных · Big Data · Веб-разработка</span><span data-l="uz">Maʼlumotlar bazalari · Big Data · Veb-dasturlash</span> <span class="y"><span data-l="en">Core courses</span><span data-l="ru">Профильные курсы</span><span data-l="uz">Asosiy fanlar</span></span></li>
+          <li><span data-l="en">Business process analysis · Information security · ML basics</span><span data-l="ru">Анализ бизнес-процессов · Информационная безопасность · Основы ML</span><span data-l="uz">Biznes jarayonlari tahlili · Axborot xavfsizligi · ML asoslari</span> <span class="y"><span data-l="en">Core courses</span><span data-l="ru">Профильные курсы</span><span data-l="uz">Asosiy fanlar</span></span></li>
+          <li><span data-l="en">IoT smart parking monitoring</span><span data-l="ru">IoT-мониторинг умной парковки</span><span data-l="uz">IoT aqlli avtoturargoh monitoringi</span> <span class="y"><span data-l="en">Diploma project</span><span data-l="ru">Дипломная работа</span><span data-l="uz">Diplom ishi</span></span></li>
+        </ul>
+      </div>
+      <div class="edu-block">
+        <h3><span data-l="en">Additional training</span><span data-l="ru">Дополнительное обучение</span><span data-l="uz">Qoʻshimcha taʼlim</span></h3>
+        <div class="org"><span data-l="en">Courses, intensives and certificates</span><span data-l="ru">Курсы, интенсивы и сертификаты</span><span data-l="uz">Kurslar, intensivlar va sertifikatlar</span></div>
+        <ul>
+          <li><span data-l="en">Everest language centre — IELTS 6.0</span><span data-l="ru">Языковой центр Everest — IELTS 6.0</span><span data-l="uz">Everest til markazi — IELTS 6.0</span> <span class="y">2023</span></li>
+          <li><span data-l="en">MAAB Academy — Data Analytics</span><span data-l="ru">MAAB Academy — Аналитика данных</span><span data-l="uz">MAAB Academy — Maʼlumotlar tahlili</span> <span class="y">2024</span></li>
+          <li><span data-l="en">School 21 — Programming intensive</span><span data-l="ru">Школа 21 — Интенсив по программированию</span><span data-l="uz">School 21 — Dasturlash intensivi</span> <span class="y">2025</span></li>
+          <li><span data-l="en">Skillbox — Data Science (in progress)</span><span data-l="ru">Skillbox — Data Science (в процессе)</span><span data-l="uz">Skillbox — Data Science (jarayonda)</span> <span class="y">2025 →</span></li>
+          <li><span data-l="en">ENTER Engineering — internal training courses</span><span data-l="ru">ENTER Engineering — внутренние курсы обучения</span><span data-l="uz">ENTER Engineering — ichki oʻquv kurslari</span> <span class="y">2025 — 2026</span></li>
+          <li><span data-l="en">Microsoft PL-300 Power BI Data Analyst</span><span data-l="ru">Microsoft PL-300 Power BI Data Analyst</span><span data-l="uz">Microsoft PL-300 Power BI Data Analyst</span> <span class="y"><span data-l="en">Planned</span><span data-l="ru">Запланировано</span><span data-l="uz">Rejalashtirilgan</span></span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="block" id="documents">
   <div class="container">
-    <div class="section-tag">07 · Документы и учетные данные</div>
-    <h2 class="section-title">Подтвержденный опыт <em></em>.</h2>
-    <p class="section-intro">Академические рекомендации, корпоративные награды, участие в конференциях,
-      сертификаты и отраслевые документы, подтверждающие реальный практический опыт.</p>
-    <div class="doc-grid" id="certification-list" aria-live="polite"></div>
-    <div class="verify-box">
-      <h3>Высокий уровень корпоративного доверия</h3>
-      <p>Данное портфолио подкреплено проверяемыми корпоративными документами, рекомендательными письмами,
-        реализованными проектами промышленной автоматизации, участием в конференциях и опытом работы в реальном секторе.</p>
+    <div class="section-tag">07 · <span data-l="en">Documents</span><span data-l="ru">Документы</span><span data-l="uz">Hujjatlar</span></div>
+    <h2 class="section-title"><span data-l="en">Supporting <em>documents</em>.</span><span data-l="ru">Подтверждающие <em>документы</em>.</span><span data-l="uz">Tasdiqlovchi <em>hujjatlar</em>.</span></h2>
+    <p class="section-intro" data-l="en">Academic records, corporate recognition, conference participation and certificates. All files open in Google Drive.</p><p class="section-intro" data-l="ru">Академические документы, корпоративные награды, участие в конференциях и сертификаты. Все файлы открываются в Google Drive.</p><p class="section-intro" data-l="uz">Akademik hujjatlar, korporativ mukofotlar, konferensiyalarda ishtirok va sertifikatlar. Barcha fayllar Google Driveda ochiladi.</p>
+    <div class="doc-grid">
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Academic</span><span data-l="ru">Академические успехи</span><span data-l="uz">Akademik</span></div><h3><span data-l="en">Transcript &amp; dean's recommendation</span><span data-l="ru">Транскрипт и рекомендация декана</span><span data-l="uz">Transkript va dekan tavsiyanomasi</span></h3><p data-l="en">Official academic transcript and the recommendation letter from TSUE.</p><p data-l="ru">Официальный академический транскрипт и рекомендательное письмо ТГЭУ.</p><p data-l="uz">Rasmiy akademik transkript va TDIU tavsiyanomasi.</p>
+      <a class="doc-btn" href="https://drive.google.com/drive/folders/1FgnFfLosIVBB8PCP69TbaFv40unp1hgW?usp=sharing" target="_blank" rel="noopener"><span data-l="en">Open documents</span><span data-l="ru">Открыть документы</span><span data-l="uz">Hujjatlarni ochish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Professional recognition</span><span data-l="ru">Профессиональное признание</span><span data-l="uz">Kasbiy eʼtirof</span></div><h3><span data-l="en">Enter Engineering certificates</span><span data-l="ru">Сертификаты Enter Engineering</span><span data-l="uz">Enter Engineering sertifikatlari</span></h3><p data-l="en">Certificate of Honour and confirmation of internship results.</p><p data-l="ru">Почётная грамота и подтверждение результатов практики.</p><p data-l="uz">Faxriy yorliq va amaliyot natijalari tasdiqnomasi.</p>
+      <a class="doc-btn" href="https://drive.google.com/drive/folders/1guel4RNY-Z7w4aQUWe42SwHE-UdiNpm8?usp=sharing" target="_blank" rel="noopener"><span data-l="en">View certificates</span><span data-l="ru">Посмотреть</span><span data-l="uz">Koʻrish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Language</span><span data-l="ru">Знание языков</span><span data-l="uz">Til bilimi</span></div><h3><span data-l="en">IELTS certificate</span><span data-l="ru">Сертификат IELTS</span><span data-l="uz">IELTS sertifikati</span></h3><p data-l="en">IELTS 6.0 — English for international business communication.</p><p data-l="ru">IELTS 6.0 — английский для международной деловой коммуникации.</p><p data-l="uz">IELTS 6.0 — xalqaro ish muloqoti uchun ingliz tili.</p>
+      <a class="doc-btn" href="https://drive.google.com/file/d/1gEgMqq0TxJmPQz7QW2Jn-fcZ3Fi7zbFZ/view?usp=sharing" target="_blank" rel="noopener"><span data-l="en">Open IELTS</span><span data-l="ru">Открыть IELTS</span><span data-l="uz">IELTSni ochish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Conferences</span><span data-l="ru">Конференции</span><span data-l="uz">Konferensiyalar</span></div><h3><span data-l="en">Speaker certificate — Financial University, Moscow</span><span data-l="ru">Сертификат спикера — Финансовый университет, Москва</span><span data-l="uz">Spiker sertifikati — Moliya universiteti, Moskva</span></h3><p data-l="en">Participation as a speaker at an international academic conference.</p><p data-l="ru">Участие в качестве спикера в международной академической конференции.</p><p data-l="uz">Xalqaro akademik konferensiyada spiker sifatida ishtirok.</p>
+      <a class="doc-btn" href="https://drive.google.com/drive/folders/1uov0e8OxuzoQQczBCVaw8_zqeaSkOrCj?usp=sharing" target="_blank" rel="noopener"><span data-l="en">Open certificate</span><span data-l="ru">Открыть сертификат</span><span data-l="uz">Sertifikatni ochish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Competitions</span><span data-l="ru">Конкурсы</span><span data-l="uz">Tanlovlar</span></div><h3><span data-l="en">Finalist — Eurasian Economic Youth Forum</span><span data-l="ru">Финалист Евразийского экономического форума молодёжи</span><span data-l="uz">Yevroosiyo iqtisodiy yoshlar forumi finalisti</span></h3><p data-l="en">Finalist diploma of a regional youth research competition.</p><p data-l="ru">Диплом финалиста регионального молодёжного научно-практического конкурса.</p><p data-l="uz">Hududiy yoshlar ilmiy-amaliy tanlovi finalisti diplomi.</p>
+      <a class="doc-btn" href="https://drive.google.com/drive/folders/1guel4RNY-Z7w4aQUWe42SwHE-UdiNpm8" target="_blank" rel="noopener"><span data-l="en">Open diploma</span><span data-l="ru">Открыть диплом</span><span data-l="uz">Diplomni ochish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Professional development</span><span data-l="ru">Профессиональное развитие</span><span data-l="uz">Kasbiy rivojlanish</span></div><h3><span data-l="en">ENTER Engineering internal courses</span><span data-l="ru">Внутренние курсы ENTER Engineering</span><span data-l="uz">ENTER Engineering ichki kurslari</span></h3><p data-l="en">Certificates from corporate training programmes.</p><p data-l="ru">Сертификаты корпоративных программ повышения квалификации.</p><p data-l="uz">Korporativ malaka oshirish dasturlari sertifikatlari.</p>
+      <a class="doc-btn" href="https://drive.google.com/drive/folders/1eFtgefpbI_SNizPd-HxYOH_r12-pnY35?usp=sharing" target="_blank" rel="noopener"><span data-l="en">View courses</span><span data-l="ru">Посмотреть курсы</span><span data-l="uz">Kurslarni koʻrish</span> ↗</a></div>
+      <div class="doc-card"><div class="doc-category"><span data-l="en">Internship</span><span data-l="ru">Квалификационная практика</span><span data-l="uz">Malakaviy amaliyot</span></div><h3><span data-l="en">Internship report presentation</span><span data-l="ru">Презентация к защите отчёта о практике</span><span data-l="uz">Amaliyot hisoboti taqdimoti</span></h3><p data-l="en">Slides summarising the analytical and technical work done during the internship.</p><p data-l="ru">Презентация с итогами аналитической и технической работы в ходе практики.</p><p data-l="uz">Amaliyot davomida bajarilgan tahliliy va texnik ishlar yakunlari taqdimoti.</p>
+      <a class="doc-btn" href="https://docs.google.com/presentation/d/1eByKAhqTjOXQNJORFewH6o53uyn9hPN7/edit?usp=sharing&ouid=106830798462107534050&rtpof=true&sd=true" target="_blank" rel="noopener"><span data-l="en">Open presentation</span><span data-l="ru">Открыть презентацию</span><span data-l="uz">Taqdimotni ochish</span> ↗</a></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="container">
-    <div class="section-tag">08 · Контакты</div>
-    <h2>Рассмотрите мою кандидатуру <em>сейчас</em>, пока цена на рынке не выросла.</h2>
+    <div class="section-tag">08 · <span data-l="en">Contact</span><span data-l="ru">Контакты</span><span data-l="uz">Aloqa</span></div>
+    <h2><span data-l="en">Let's talk about <em>automating your processes</em>.</span><span data-l="ru">Давайте обсудим <em>автоматизацию ваших процессов</em>.</span><span data-l="uz">Keling, <em>jarayonlaringizni avtomatlashtirish</em> haqida gaplashamiz.</span></h2>
     <div class="grid">
       <div>
-        <p class="lede">
-          Открыт к предложениям на роли младшего консультанта Odoo, специалиста по внедрению ERP, бизнес-аналитика
-          и инженера по автоматизации ИТ-процессов. Ташкент или удаленный формат. Опыт работы с трилингвальной
-          аудиторией (узбекский, русский, английский). Рекомендации предоставляются по запросу.
-        </p>
+        <p class="lede" data-l="en">Open to relevant roles in Tashkent or remote. I work with Uzbek-, Russian- and English-speaking teams. References available on request.</p><p class="lede" data-l="ru">Открыт к релевантным ролям в Ташкенте или удалённо. Работаю с узбеко-, русско- и англоязычными командами. Рекомендации — по запросу.</p><p class="lede" data-l="uz">Toshkentda yoki masofaviy mos lavozimlarga ochiqman. Oʻzbek, rus va ingliz tilli jamoalar bilan ishlayman. Tavsiyalar soʻrov boʻyicha taqdim etiladi.</p>
+        <div class="roles-list">
+          <span>AI Automation Specialist</span><span>AI Implementation Specialist</span><span>Business Intelligence Analyst</span>
+          <span>Data Analyst</span><span>Business Process Automation Specialist</span><span>Junior AI Engineer</span>
+        </div>
       </div>
       <div class="channels">
-        <a class="channel" href="mailto:abd.baxtiyor02@gmail.com">
-          <div><div class="label">Email</div><div class="v">abd.baxtiyor02@gmail.com</div></div>
-          <span>→</span>
-        </a>
-        <a class="channel" href="tel:+998914558755">
-          <div><div class="label">Телефон</div><div class="v">+998 91 455 87 55</div></div>
-          <span>→</span>
-        </a>
-        <a class="channel" href="https://linkedin.com/in/bakhtiyorabdurashidov" target="_blank" rel="noopener">
-          <div><div class="label">LinkedIn</div><div class="v">/bakhtiyorabdurashidov</div></div>
-          <span>→</span>
-        </a>
-        <a class="channel" href="https://github.com/abdbakhtiyor" target="_blank" rel="noopener">
-          <div><div class="label">GitHub</div><div class="v">/abdbakhtiyor</div></div>
-          <span>→</span>
-        </a>
+        <a class="channel" href="mailto:abd.baxtiyor02@gmail.com"><div><div class="label">Email</div><div class="v">abd.baxtiyor02@gmail.com</div></div><span>→</span></a>
+        <a class="channel" href="tel:+998914558755"><div><div class="label"><span data-l="en">Phone</span><span data-l="ru">Телефон</span><span data-l="uz">Telefon</span></div><div class="v">+998 91 455 87 55</div></div><span>→</span></a>
+        <a class="channel" href="https://linkedin.com/in/bakhtiyorabdurashidov" target="_blank" rel="noopener"><div><div class="label">LinkedIn</div><div class="v">/bakhtiyorabdurashidov</div></div><span>↗</span></a>
+        <a class="channel" href="https://github.com/abdbakhtiyor" target="_blank" rel="noopener"><div><div class="label">GitHub</div><div class="v">/abdbakhtiyor</div></div><span>↗</span></a>
       </div>
     </div>
   </div>
 </section>
+<footer>© 2026 <span data-l="en">BAKHTIYOR ABDURASHIDOV · AI AUTOMATION · DATA ANALYTICS · TASHKENT</span><span data-l="ru">АБДУРАШИДОВ БАХТИЁР · АВТОМАТИЗАЦИЯ С ИИ · АНАЛИТИКА ДАННЫХ · ТАШКЕНТ</span><span data-l="uz">ABDURASHIDOV BAXTIYOR · AI AVTOMATLASHTIRISH · MAʼLUMOTLAR TAHLILI · TOSHKENT</span></footer>
+</main>
+<script>
+(function(){
+  var META={
+    en:{t:"Bakhtiyor Abdurashidov — AI Automation Specialist · Data Analytics",d:"AI Automation Specialist in Tashkent: business process automation, data analytics and BI with Python, SQL, Power BI, 1C ERP and LLMs (Gemini, Claude, ChatGPT)."},
+    ru:{t:"Абдурашидов Бахтиёр — автоматизация с ИИ · аналитика данных",d:"Специалист по автоматизации с ИИ в Ташкенте: автоматизация бизнес-процессов, аналитика данных и BI — Python, SQL, Power BI, 1C ERP и LLM (Gemini, Claude, ChatGPT)."},
+    uz:{t:"Abdurashidov Baxtiyor — AI avtomatlashtirish · maʼlumotlar tahlili",d:"Toshkentdagi AI avtomatlashtirish mutaxassisi: biznes jarayonlarini avtomatlashtirish, maʼlumotlar tahlili va BI — Python, SQL, Power BI, 1C ERP va LLM (Gemini, Claude, ChatGPT)."}
+  };
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function setLang(l){
+    if(!META[l]) l='en';
+    root.setAttribute('data-ui',l); root.lang=l;
+    document.title=META[l].t;
+    var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',META[l].d);
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===l?'true':'false');});
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  var initial='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var s=localStorage.getItem('lang');
+    if(q&&META[q]) initial=q; else if(s&&META[s]) initial=s;
+    else { var nl=(navigator.language||'').slice(0,2); if(META[nl]) initial=nl; }
+  }catch(e){}
+  setLang(initial);
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set'));});});
 
-<footer>
-  © 2026 АБДУРАШИДОВ БАХТИЁР · Спроектировано и разработано в Ташкенте
-</footer>
+  // mobile menu
+  var mb=document.querySelector('.menu-btn'), nl=document.getElementById('navlinks');
+  mb.addEventListener('click',function(){var o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');mb.textContent=o?'✕':'☰';});
+  nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰';}});
 
-<script type="module" src="js/main.js"></script>
+  // reveal on scroll
+  var els=document.querySelectorAll('section.block, .hero h1, .hero .lede, .facts');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+    els.forEach(function(el){el.classList.add('fade');io.observe(el);});
+  }
 
+  // active nav link
+  var links=document.querySelectorAll('#navlinks a'), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>
