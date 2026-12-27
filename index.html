@@ -180,6 +180,10 @@ h2.section-title em{font-style:italic;color:var(--accent)}
 .featured .flag{position:absolute;top:0;right:40px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:0 0 6px 6px}
 @media(max-width:560px){.featured .flag{right:22px}}
 .featured .proj-head{margin-top:14px}
+.shot{margin:0 0 24px}
+.shot a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted)}
 
 /* status pipeline */
 .pipeline{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:6px 0 24px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -474,6 +478,15 @@ footer{padding:28px 0;text-align:center;font-family:var(--mono);font-size:11px;c
   <h3><span data-l="en">Predictive Budget Estimation Platform</span><span data-l="ru">Платформа прогнозирования бюджета строительства</span><span data-l="uz">Qurilish byudjetini bashorat qilish platformasi</span></h3>
   <div class="sub"><span data-l="en">Construction cost intelligence · Python · Streamlit · ML (in development)</span><span data-l="ru">Аналитика стоимости строительства · Python · Streamlit · ML (в разработке)</span><span data-l="uz">Qurilish xarajatlari tahlili · Python · Streamlit · ML (ishlab chiqilmoqda)</span></div>
   <p class="pitch" data-l="en">A data platform for estimating construction project budgets from historical project data and financial transactions. I am developing the predictive model — it has not been trained or deployed yet. What exists today is a working Streamlit prototype and the data foundation.</p><p class="pitch" data-l="ru">Платформа для оценки бюджетов строительных проектов на основе исторических данных по объектам и финансовых транзакций. Я разрабатываю прогнозную модель — она ещё не обучена и не развёрнута. Сейчас есть работающий прототип на Streamlit и фундамент данных.</p><p class="pitch" data-l="uz">Tarixiy loyiha maʼlumotlari va moliyaviy tranzaksiyalar asosida qurilish loyihalari byudjetini baholash platformasi. Bashorat modelini ishlab chiqyapman — u hali oʻqitilmagan va joriy etilmagan. Hozir ishlaydigan Streamlit prototipi va maʼlumotlar poydevori mavjud.</p>
+  <figure class="shot">
+    <a href="images/2026-12-27-budget-prototype-analytics.webp" target="_blank" rel="noopener">
+      <picture>
+        <source media="(max-width:560px)" srcset="images/2026-12-27-budget-prototype-analytics-phone.webp" width="900" height="885">
+        <img src="images/2026-12-27-budget-prototype-analytics.webp" width="2216" height="1400" loading="lazy" alt="Analytics page of the Streamlit prototype on generated sample data: average project cost by building type. Opens full size.">
+      </picture>
+    </a>
+    <figcaption><span data-l="en">Streamlit prototype running on generated sample data. Not real project figures; the predictive model is not trained yet.</span><span data-l="ru">Прототип на Streamlit, работающий на сгенерированных демонстрационных данных. Это не реальные показатели проектов; прогнозная модель ещё не обучена.</span><span data-l="uz">Yaratilgan namunaviy maʼlumotlarda ishlayotgan Streamlit prototipi. Bular haqiqiy loyiha raqamlari emas; bashorat modeli hali oʻqitilmagan.</span></figcaption>
+  </figure>
   <ol class="pipeline" aria-label="Status">
     <li class="done"><b><span data-l="en">Working</span><span data-l="ru">Работает</span><span data-l="uz">Ishlaydi</span></b><span data-l="en">Streamlit app prototype</span><span data-l="ru">Прототип приложения на Streamlit</span><span data-l="uz">Streamlit ilova prototipi</span></li>
     <li class="done"><b><span data-l="en">Completed</span><span data-l="ru">Готово</span><span data-l="uz">Bajarilgan</span></b><span data-l="en">Excel data import &amp; cleaning</span><span data-l="ru">Импорт и очистка данных из Excel</span><span data-l="uz">Exceldan maʼlumot importi va tozalash</span></li>
@@ -747,7 +760,7 @@ footer{padding:28px 0;text-align:center;font-family:var(--mono);font-size:11px;c
   // reveal on scroll
   var els=document.querySelectorAll('section.block, .hero h1, .hero .lede, .facts');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){el.classList.add('fade');io.observe(el);});
   }
 
